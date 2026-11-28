@@ -84,12 +84,12 @@ covergroup pslverr_cg_dt(input int i, input int k, input apb_sequence_item_mon c
 	}
 endgroup : pslverr_cg_dt
 
-class apb_tog_df_cov_cg#(type T = int, int unsigned IDX, string a) extends uvm_component;
-  `uvm_component_param_utils(apb_tog_df_cov_cg#(T, IDX, a))
+class apb_tog_df_cov_cg#(type T = int, string type_name) extends uvm_component;
+  `uvm_component_param_utils(apb_tog_df_cov_cg#(T, type_name))
 
     covergroup tog_cov with function sample(input T val, input int unsigned position);
       option.per_instance = 1;
-      tog: coverpoint (val & position) != 0;
+      df: coverpoint (val & position) != 0;
     endgroup
     
     function new(string name, uvm_component parent);
@@ -99,16 +99,46 @@ class apb_tog_df_cov_cg#(type T = int, int unsigned IDX, string a) extends uvm_c
   
     //Function used to sample the information
     virtual function void sample(T val, int unsigned i);
-    	tog_cov.set_inst_name($sformatf("%0s[%0d]", a, i));
+    	tog_cov.set_inst_name($sformatf("%0s[%0d]", type_name, i));
       tog_cov.sample(val, 16'b1 << i);
     endfunction : sample
 
 endclass : apb_tog_df_cov_cg
 
+
+class apb_tog_dt_cov_cg#(type T = int, string type_name) extends uvm_component;
+  `uvm_component_param_utils(apb_tog_dt_cov_cg#(T, type_name))
+
+    covergroup dt_tog with function sample(input T val, input int unsigned position);
+      option.per_instance = 1;
+      dt: coverpoint (val & position) != 0 {
+        bins dt[] = (0 => 1, 1 => 0);
+      }
+    endgroup
+    
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+      dt_tog = new();
+    endfunction
+  
+    //Function used to sample the information
+    virtual function void sample(T val, int unsigned i);
+    	dt_tog.set_inst_name($sformatf("%0s[%0d]", type_name, i));
+      dt_tog.sample(val, 16'b1 << i);
+    endfunction : sample
+
+endclass : apb_tog_dt_cov_cg
+
+
 class apb_coverage extends uvm_component;
 
-    //Wrapper over the toggle coverage of different busses
-    apb_tog_df_cov_cg#(apb_addr, `AY_APB_MAX_ADDR_WIDTH, "paddr_tog_df") paddr_tog_df[`AY_APB_MAX_ADDR_WIDTH];
+  //Wrapper over the toggle coverage of different busses
+  apb_tog_df_cov_cg#(apb_addr, "paddr_tog_df") paddr_tog_df[`AY_APB_MAX_ADDR_WIDTH];
+  apb_tog_dt_cov_cg#(apb_addr, "paddr_tog_dt") paddr_tog_dt[`AY_APB_MAX_ADDR_WIDTH];
+
+  apb_tog_df_cov_cg#(apb_data, "pwdata_tog_df") pwdata_tog_df[`AY_APB_MAX_DATA_WIDTH];
+
+
   //uvm_component test_name;
   string test_name;
 
@@ -261,8 +291,10 @@ class apb_coverage extends uvm_component;
     outputs_fifo = new("outputs_fifo", this);
 
     // Class/Instance Based Covgrps Creation
-    foreach(paddr_tog_df[i]) paddr_tog_df[i] = apb_tog_df_cov_cg#(apb_addr, `AY_APB_MAX_ADDR_WIDTH, "paddr_tog_df")::type_id::create($sformatf("padd_tog_df[%0d]", i-1), this);
-
+    foreach(paddr_tog_df[i]) paddr_tog_df[i] = apb_tog_df_cov_cg#(apb_addr, "paddr_tog_df")::type_id::create($sformatf("padd_tog_df[%0d]", i-1), this);
+    foreach(paddr_tog_dt[i]) paddr_tog_dt[i] = apb_tog_dt_cov_cg#(apb_addr, "paddr_tog_dt")::type_id::create($sformatf("padd_tog_dt[%0d]", i-1), this);
+    
+    foreach(pwdata_tog_df[i]) pwdata_tog_df[i] = apb_tog_df_cov_cg#(apb_data, "pwdata_tog_df")::type_id::create($sformatf("pwdata_tog_df[%0d]", i-1), this);
   endfunction: build_phase
 
   //---------------------------------------
@@ -313,6 +345,9 @@ class apb_coverage extends uvm_component;
       count_trans++;
 
       foreach(paddr_tog_df[i]) paddr_tog_df[i].sample(output_cov_copied.addr, i);
+      foreach(paddr_tog_dt[i]) paddr_tog_dt[i].sample(output_cov_copied.addr, i);
+
+      foreach(pwdata_tog_df[i]) pwdata_tog_df[i].sample(output_cov_copied.data, i);
       
       foreach(pwdata_df_tog_cg_bits[i]) pwdata_df_tog_cg_bits[i].sample();
       foreach(pwdata_dt_tog_cg_bits[i]) pwdata_dt_tog_cg_bits[i].sample();

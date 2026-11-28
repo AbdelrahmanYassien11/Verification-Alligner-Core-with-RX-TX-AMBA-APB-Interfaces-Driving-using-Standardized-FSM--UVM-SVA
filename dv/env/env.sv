@@ -16,7 +16,6 @@
     class apb_env extends uvm_env;
     `uvm_component_utils(apb_env)
 
-
     // Environment Configuration File Instance
     env_config env_cfg;
 
