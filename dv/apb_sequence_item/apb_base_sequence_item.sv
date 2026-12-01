@@ -26,6 +26,15 @@
             `uvm_field_int(data, UVM_ALL_ON | UVM_HEX)
             `uvm_field_enum(apb_dir, dir, UVM_ALL_ON)
         `uvm_object_utils_end
+
+
+    constraint DATA_c {
+        data dist {
+            'h0 := 1,
+            (2**`AY_APB_MAX_DATA_WIDTH) - 1 := 1,
+            ['h01 : ((2**`AY_APB_MAX_DATA_WIDTH) - 2)] := 1
+        };
+    }
     //------------------------------------------
     // Constructor for the Environment Object
     //------------------------------------------
