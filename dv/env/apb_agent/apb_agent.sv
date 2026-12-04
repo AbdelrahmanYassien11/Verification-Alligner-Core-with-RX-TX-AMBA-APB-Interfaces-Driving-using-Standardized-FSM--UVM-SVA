@@ -13,7 +13,7 @@
 `ifndef AY_APB_AGT
 `define AY_APB_AGT
 
-    class apb_agent extends uvm_agent;
+    class apb_agent extends uvm_agent implements apb_reset_handler;
     `uvm_component_utils(apb_agent)
 
     apb_driver      drv;
@@ -81,9 +81,12 @@
             
             super.connect_phase(phase);
 
+            mon.apb_agt_cfg = apb_agt_cfg;
+
             //Connecting Sequencer to Driver
             if(apb_agt_cfg.get_is_active() == UVM_ACTIVE) begin
                 drv.seq_item_port.connect(seqr.seq_item_export);
+                drv.apb_agt_cfg = apb_agt_cfg;
             end
 
             //connecting the monitor's analysis port to the agent's
@@ -92,6 +95,40 @@
                 mon2agt.connect(coverage.analysis_export_outputs);
             end
         endfunction : connect_phase
+
+
+    //Task for waiting the reset to start
+    protected virtual task wait_reset_start();
+      apb_agt_cfg.wait_reset_start();
+    endtask
+         
+    //Task for waiting the reset to be finished
+    protected virtual task wait_reset_end();
+      apb_agt_cfg.wait_reset_end();
+    endtask
+    
+    //Function to handle the reset
+    virtual function void handle_reset(uvm_phase phase);
+      uvm_component children[$];
+      
+      get_children(children);
+      
+      foreach(children[idx]) begin
+        apb_reset_handler reset_handler;
+        
+        if($cast(reset_handler, children[idx])) begin
+          reset_handler.handle_reset(phase);
+        end
+      end
+    endfunction
+    
+    virtual task run_phase(uvm_phase phase);
+      forever begin
+        wait_reset_start();
+        handle_reset(phase);
+        wait_reset_end();
+      end
+    endtask
 
     endclass : apb_agent
 

@@ -13,10 +13,12 @@
 `ifndef AY_APB_MON
 `define AY_APB_MON
 
-    class apb_monitor extends uvm_monitor;
+    class apb_monitor extends uvm_monitor implements apb_reset_handler;
     `uvm_component_utils(apb_monitor)
 
     local apb_vif vif;
+    apb_agent_config apb_agt_cfg;
+    protected process process_collect_transactions;
     uvm_analysis_port#(apb_sequence_item_mon) mon2agt;
 
     //------------------------------------------
@@ -52,16 +54,38 @@
             if(!uvm_config_db#(virtual apb_if)::get(this, "", "vif", vif)) begin
                 `uvm_fatal(get_type_name(), $sformatf("Could not get from the database the APB virtual interface using name"))
             end
-            collect_transactions();
+            forever begin
+                fork
+                    begin
+                        wait_reset_end();
+                        collect_transactions();
+                        disable fork;
+                    end
+                join
+            end
         endtask : run_phase    
 
+        protected virtual task wait_reset_end();
+            apb_agt_cfg.wait_reset_end();
+        endtask : wait_reset_end
 
         task collect_transactions();
-            forever begin
-                collect_transaction();
-            end
+            process_collect_transactions = process::self();
+            fork
+                begin
+                    forever begin
+                        collect_transaction();
+                    end
+                end
+            join
         endtask : collect_transactions
 
+        virtual function void handle_reset (uvm_phase phase);
+            if(process_collect_transactions != null) begin
+                process_collect_transactions.kill();
+                process_collect_transactions = null;
+            end
+        endfunction : handle_reset
 
         task collect_transaction();
             apb_sequence_item_mon item = apb_sequence_item_mon::type_id::create("item");

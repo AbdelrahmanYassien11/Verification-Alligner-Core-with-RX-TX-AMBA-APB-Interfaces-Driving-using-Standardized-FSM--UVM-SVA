@@ -28,13 +28,28 @@
         `uvm_object_utils_end
 
 
-    constraint DATA_c {
+    constraint data_distribution_c {
         data dist {
             'h0 := 1,
             (2**`AY_APB_MAX_DATA_WIDTH) - 1 := 1,
             ['h01 : ((2**`AY_APB_MAX_DATA_WIDTH) - 2)] := 1
         };
     }
+
+    // // Address distribution
+    // constraint address_distribution_c {
+    //     addr dist {
+    //         'h0 := 1,
+    //         (2**`AY_APB_MAX_ADDR_WIDTH) - 1 := 1,
+    //         ['h01 : ((2**`AY_APB_MAX_ADDR_WIDTH) - 1)] := 1,
+    //     };
+    // }
+
+    // // Word alignment (32-bit access)
+    // constraint word_alignment_c {
+    //     addr[1:0] == 2'b00;
+    // }
+
     //------------------------------------------
     // Constructor for the Environment Object
     //------------------------------------------
@@ -43,7 +58,7 @@
         endfunction : new
 
         function string convert2string();
-            string s = $sformatf("DATA: %0h, ADDR:%0h, DIR:%0s", data, addr, dir.name());
+            string s = $sformatf("DATA: x%0h, ADDR:x%0h, DIR:%0s", data, addr, dir.name());
             return s;
         endfunction : convert2string
 

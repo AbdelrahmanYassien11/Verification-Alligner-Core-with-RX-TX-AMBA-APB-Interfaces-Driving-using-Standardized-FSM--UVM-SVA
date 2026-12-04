@@ -1,3 +1,4 @@
-git rm --cached .work .vcd
-.work
-.vcd
+work
+vcd
+vsim*
+transcript*

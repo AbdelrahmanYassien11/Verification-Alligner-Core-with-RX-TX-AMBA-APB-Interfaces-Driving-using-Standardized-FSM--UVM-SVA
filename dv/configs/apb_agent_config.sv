@@ -104,6 +104,20 @@
             this.has_coverage = has_coverage;
         endfunction : set_has_coverage
 
+    //Task for waiting the reset to start
+        virtual task wait_reset_start();
+        if(vif.preset_n !== 0) begin
+            @(negedge vif.preset_n);
+        end
+        endtask
+       
+    //Task for waiting the reset to be finished
+        virtual task wait_reset_end();
+        while(vif.preset_n == 0) begin
+            @(posedge vif.clk);
+        end
+        endtask
+
     //-------------------------------------------------------------------------------------------------------------------------
     // Start of Simulation Phase to check if things that are gonna be used inside the run/main phase are working correctly
     //-------------------------------------------------------------------------------------------------------------------------

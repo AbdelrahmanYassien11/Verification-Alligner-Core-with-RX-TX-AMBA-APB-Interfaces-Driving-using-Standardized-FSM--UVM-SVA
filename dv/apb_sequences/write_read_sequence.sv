@@ -47,7 +47,7 @@
                 finish_item(req);
 
                 start_item(req);
-                if(!(req.randomize() with {dir == READ; addr == 'h000C;}))
+                if(!(req.randomize() with {dir == READ; addr == 'h0000;}))
                     `uvm_fatal(get_type_name(), "Failed to randomize sequence item")
                 finish_item(req);
             endtask : body

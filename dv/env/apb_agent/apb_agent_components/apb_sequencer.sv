@@ -37,6 +37,19 @@
             super.connect_phase(phase);
         endfunction : connect_phase
 
+    virtual function void handle_reset(uvm_phase phase);
+        int objections_count;
+        stop_sequences();
+
+        objections_count = uvm_test_done.get_objection_count(this);
+
+        if(objections_count > 0) begin
+            uvm_test_done.drop_objection(this, $sformatf("Dropping %0d objections at reset", objections_count), objections_count);
+        end
+
+        start_phase_sequence(phase);
+    endfunction
+    
     endclass : apb_sequencer
 
 `endif

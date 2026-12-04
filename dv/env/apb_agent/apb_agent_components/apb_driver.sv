@@ -13,11 +13,13 @@
 `ifndef AY_APB_DRV
 `define AY_APB_DRV
 
-    class apb_driver extends uvm_driver#(apb_sequence_item_drv, apb_sequence_item_mon);
+    class apb_driver extends uvm_driver#(apb_sequence_item_drv, apb_sequence_item_mon) implements apb_reset_handler;
     `uvm_component_utils(apb_driver)
 
     local apb_vif vif;
     local uvm_event drive_done;
+    apb_agent_config apb_agt_cfg;
+    protected process process_drive_multiple_transaction;
     //------------------------------------------
     // Constructor for the driverironment component
     //------------------------------------------
@@ -53,32 +55,58 @@
             if(!uvm_config_db#(virtual apb_if)::get(this, "", "vif", vif)) begin
                 `uvm_fatal(get_type_name(), $sformatf("Could not get from the database the APB virtual interface using name"))
             end
-            drive_multiple_transaction();
+
+            forever begin
+                fork
+                    begin
+                        wait_reset_end();
+                        drive_multiple_transaction();
+                        disable fork;
+                    end
+                join
+            end
         endtask : run_phase
+    
+    //Task for waiting the reset to be finished
+        protected virtual task wait_reset_end();
+            apb_agt_cfg.wait_reset_end();
+        endtask
 
+        protected virtual task drive_multiple_transaction;
+            fork
+                begin
+                    process_drive_multiple_transaction = process::self();
 
-        task drive_multiple_transaction;
+                        forever begin
+                            seq_item_port.get_next_item(req);
+                            `uvm_info(get_type_name(), req.convert2string(), UVM_LOW)
+                            // @(vif.driver_cb);
+                            forever begin
+                                drive_transaction(req);
+                                if(drive_done.is_on()) begin
+                                    drive_done.reset(0);
+                                    break;
+                                end
+                            end
+                            seq_item_port.item_done();
+                        end
+                end
+            join
+        endtask : drive_multiple_transaction
+
+        virtual function void handle_reset(uvm_phase phase);
+            apb_vif vif = apb_agt_cfg.get_vif();
+            if(process_drive_multiple_transaction != null) begin
+                process_drive_multiple_transaction.kill();
+                process_drive_multiple_transaction = null;
+            end
             state                    = IDLE;
             vif.driver_cb.psel      <= 0;
             vif.driver_cb.penable   <= 0;
             vif.driver_cb.pwrite    <= 0;
             vif.driver_cb.paddr     <= 0;
             vif.driver_cb.pwdata    <= 0;
-            forever begin
-                seq_item_port.get_next_item(req);
-                `uvm_info(get_type_name(), req.convert2string(), UVM_LOW)
-                // @(vif.driver_cb);
-                forever begin
-                    drive_transaction(req);
-                    if(drive_done.is_on()) begin
-                        drive_done.reset(0);
-                        break;
-                    end
-                end
-                seq_item_port.item_done();
-            end
-
-        endtask : drive_multiple_transaction
+        endfunction : handle_reset
 
         task drive_transaction(apb_sequence_item_drv req);
             apb_sequence_item_mon rsp = apb_sequence_item_mon::type_id::create("rsp");
@@ -90,7 +118,7 @@
                     for(int i = 0; i < req.pre_send_delay; i++) begin
                         @(vif.driver_cb);
                     end
-                    `uvm_info(get_type_name(), "SETUP" , UVM_HIGH)
+                    `uvm_info(get_type_name(), "SETUP" , UVM_LOW)
                     vif.driver_cb.pwrite    <= int'(req.dir);
                     vif.driver_cb.paddr     <= req.addr;
                     vif.driver_cb.psel      <= 1;
@@ -100,11 +128,11 @@
                     end
                 end
                 ACCESS: begin
-                    `uvm_info(get_type_name(), "ACCESS" , UVM_HIGH)
+                    `uvm_info(get_type_name(), "ACCESS" , UVM_LOW)
                     vif.driver_cb.penable <= 1'b1;
                 end
                 RESPONSE: begin
-                    `uvm_info(get_type_name(), "RESPONSE" , UVM_HIGH)
+                    `uvm_info(get_type_name(), "RESPONSE" , UVM_LOW)
                     while (vif.monitor_cb.pready != 1'b1) begin 
                         @(vif.driver_cb); 
                     end
