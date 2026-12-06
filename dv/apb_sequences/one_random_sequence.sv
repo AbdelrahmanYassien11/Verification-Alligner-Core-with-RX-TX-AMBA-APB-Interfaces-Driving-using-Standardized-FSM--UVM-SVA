@@ -33,17 +33,18 @@
                 super.pre_body();
             endtask : pre_body
 
-        //---------------
-        // Body task
-        //---------------
+        //********************************************************
+        // -----------------------------Body task ---------------
+        //*******************************************************
             virtual task body;
                 apb_sequence_item_drv req;
-//                super.body();
                 req = apb_sequence_item_drv::type_id::create("req");
+                repeat(5) begin
                 start_item(req);
                 if(!(req.randomize()))
                     `uvm_fatal(get_type_name(), "Failed to randomize sequence item")
                 finish_item(req);
+                end
             endtask : body
 
     endclass : one_random_sequence

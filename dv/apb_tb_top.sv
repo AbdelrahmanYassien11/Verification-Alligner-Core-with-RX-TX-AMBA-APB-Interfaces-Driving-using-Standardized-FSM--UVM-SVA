@@ -47,8 +47,14 @@
     );
 
     initial begin
+        apb_inf.preset_n = 1;
+        #2ns;
         apb_inf.preset_n = 0;
         #20ns;
+        apb_inf.preset_n = 1;
+        #120ns;
+        apb_inf.preset_n = 0;
+        #40ns;
         apb_inf.preset_n = 1;
     end
     

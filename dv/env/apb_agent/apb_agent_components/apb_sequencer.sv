@@ -13,7 +13,7 @@
 `ifndef AY_APB_SEQR
 `define AY_APB_SEQR
 
-    class apb_sequencer extends uvm_sequencer#(apb_sequence_item_drv, apb_sequence_item_mon);
+    class apb_sequencer extends uvm_sequencer#(apb_sequence_item_drv, apb_sequence_item_mon) implements apb_reset_handler;
     `uvm_component_utils(apb_sequencer)
 
     //------------------------------------------
@@ -37,18 +37,17 @@
             super.connect_phase(phase);
         endfunction : connect_phase
 
-    virtual function void handle_reset(uvm_phase phase);
-        int objections_count;
-        stop_sequences();
+        virtual function void handle_reset(uvm_phase phase);
+            int objections_count;
+            stop_sequences();
+            objections_count = uvm_test_done.get_objection_count(this);
 
-        objections_count = uvm_test_done.get_objection_count(this);
+            if(objections_count > 0) begin
+                uvm_test_done.drop_objection(this, $sformatf("Dropping %0d objections at reset", objections_count), objections_count);
+            end
 
-        if(objections_count > 0) begin
-            uvm_test_done.drop_objection(this, $sformatf("Dropping %0d objections at reset", objections_count), objections_count);
-        end
-
-        start_phase_sequence(phase);
-    endfunction
+            start_phase_sequence(phase);
+        endfunction
     
     endclass : apb_sequencer
 
