@@ -24,10 +24,10 @@
   typedef enum logic {DISABLED = 0, ENABLED = 1}   apb_penable;
   //typedef enum  {S1 = 0, S2 = 1, S3 = 2}      apb_psel;
  
-  localparam CTRL_ADDR   = 32'h0000;
-  localparam STATUS_ADDR = 32'h000C;
-  localparam IRQEN_ADDR  = 32'h00F0;
-  localparam IRQ_ADDR    = 32'h00F4;
+  parameter CTRL_ADDR   = 32'h0000;
+  parameter STATUS_ADDR = 32'h000C;
+  parameter IRQEN_ADDR  = 32'h00F0;
+  parameter IRQ_ADDR    = 32'h00F4;
 
   // APB DATA
   // typedef bit   [`AY_APB_MAX_DATA_WIDTH-1:0]  apb_data_wr;
