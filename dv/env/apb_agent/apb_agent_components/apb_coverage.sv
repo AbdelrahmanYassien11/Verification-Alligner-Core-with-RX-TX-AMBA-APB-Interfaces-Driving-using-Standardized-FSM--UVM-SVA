@@ -1,88 +1,88 @@
- covergroup pwdata_df_tog_cg(input apb_data position, input apb_sequence_item_mon cov);
-    option.per_instance = 1;
-    df: coverpoint (cov.data & position) != 0 ;
- endgroup : pwdata_df_tog_cg
+//  covergroup pwdata_df_tog_cg(input apb_data position, input apb_sequence_item_mon cov);
+//     option.per_instance = 1;
+//     df: coverpoint (cov.data & position) != 0 ;
+//  endgroup : pwdata_df_tog_cg
 
- covergroup pwdata_dt_tog_cg(input apb_data position, input apb_sequence_item_mon cov);
-    option.per_instance = 1;    
-    dt: coverpoint (cov.data & position) != 0  {
-      bins tr[] = (0 => 1, 1 => 0);
-    }
- endgroup : pwdata_dt_tog_cg
+//  covergroup pwdata_dt_tog_cg(input apb_data position, input apb_sequence_item_mon cov);
+//     option.per_instance = 1;    
+//     dt: coverpoint (cov.data & position) != 0  {
+//       bins tr[] = (0 => 1, 1 => 0);
+//     }
+//  endgroup : pwdata_dt_tog_cg
 
-  covergroup addr_cg_dt (input int i, input int k, input apb_sequence_item_mon cov);
-    option.name = $sformatf("%0h => %0h", reg_addrs[i], reg_addrs[k]);
-    coverpoint cov.addr {
-      // auto-generate all transitions dynamically
-      bins addr_dt[] = (reg_addrs[i] => reg_addrs[k]);
-    }
-  endgroup : addr_cg_dt
+//   covergroup addr_cg_dt (input int i, input int k, input apb_sequence_item_mon cov);
+//     option.name = $sformatf("%0h => %0h", reg_addrs[i], reg_addrs[k]);
+//     coverpoint cov.addr {
+//       // auto-generate all transitions dynamically
+//       bins addr_dt[] = (reg_addrs[i] => reg_addrs[k]);
+//     }
+//   endgroup : addr_cg_dt
 
-covergroup pwrite_cg_df(input int i, input apb_sequence_item_mon cov);
-	option.name = (i == WRITE) ? "WRITE" :
-                (i == READ)  ? "READ" :
-                "Invalid";
-	option.per_instance = 1;
-	df: coverpoint cov.dir {
-		bins dir[] = {i};
-	}
-endgroup : pwrite_cg_df
+// covergroup pwrite_cg_df(input int i, input apb_sequence_item_mon cov);
+// 	option.name = (i == WRITE) ? "WRITE" :
+//                 (i == READ)  ? "READ" :
+//                 "Invalid";
+// 	option.per_instance = 1;
+// 	df: coverpoint cov.dir {
+// 		bins dir[] = {i};
+// 	}
+// endgroup : pwrite_cg_df
 
-covergroup pwrite_cg_dt(input int i, input int k, input apb_sequence_item_mon cov);
-	option.name = ((i == WRITE) && (k == READ))  ? "WRITE => READ" :
-                ((i == READ)  && (k == WRITE)) ? "READ  => WRITE":
-                ((i == WRITE) && (k == WRITE)) ? "WRITE => WRITE":
-                ((i == READ) && (k == READ))   ? "READ  => READ":
-                  "Invalid";
-	option.per_instance = 1;
-	df: coverpoint cov.dir {
-		bins dir[] = (i => k);
-	}
-endgroup : pwrite_cg_dt
+// covergroup pwrite_cg_dt(input int i, input int k, input apb_sequence_item_mon cov);
+// 	option.name = ((i == WRITE) && (k == READ))  ? "WRITE => READ" :
+//                 ((i == READ)  && (k == WRITE)) ? "READ  => WRITE":
+//                 ((i == WRITE) && (k == WRITE)) ? "WRITE => WRITE":
+//                 ((i == READ) && (k == READ))   ? "READ  => READ":
+//                   "Invalid";
+// 	option.per_instance = 1;
+// 	df: coverpoint cov.dir {
+// 		bins dir[] = (i => k);
+// 	}
+// endgroup : pwrite_cg_dt
 
-covergroup pready_cg_df(input int i, input apb_sequence_item_mon cov);
-	option.name = (i == READY) ?  "READY" :
-                (i == NREADY)? "NOT READY" :
-                "Invalid";
-	option.per_instance = 1;
-	df: coverpoint cov.pready {
-		bins dir[] = {i};
-	}
-endgroup : pready_cg_df
+// covergroup pready_cg_df(input int i, input apb_sequence_item_mon cov);
+// 	option.name = (i == READY) ?  "READY" :
+//                 (i == NREADY)? "NOT READY" :
+//                 "Invalid";
+// 	option.per_instance = 1;
+// 	df: coverpoint cov.pready {
+// 		bins dir[] = {i};
+// 	}
+// endgroup : pready_cg_df
 
-covergroup pready_cg_dt(input int i, input int k, input apb_sequence_item_mon cov);
-	option.name = ((i == READY) && (k == NREADY))  ? "READY => NREADY" :
-                ((i == NREADY)  && (k == READY)) ? "NREADY  => READY":
-                ((i == READY) && (k == READY)) ?   "READY => READY":
-                ((i == NREADY) && (k == NREADY)) ? "NREADY  => NREADY":
-                  "Invalid";
-	option.per_instance = 1;
-	df: coverpoint cov.pready {
-		bins dir[] = (i => k);
-	}
-endgroup : pready_cg_dt
+// covergroup pready_cg_dt(input int i, input int k, input apb_sequence_item_mon cov);
+// 	option.name = ((i == READY) && (k == NREADY))  ? "READY => NREADY" :
+//                 ((i == NREADY)  && (k == READY)) ? "NREADY  => READY":
+//                 ((i == READY) && (k == READY)) ?   "READY => READY":
+//                 ((i == NREADY) && (k == NREADY)) ? "NREADY  => NREADY":
+//                   "Invalid";
+// 	option.per_instance = 1;
+// 	df: coverpoint cov.pready {
+// 		bins dir[] = (i => k);
+// 	}
+// endgroup : pready_cg_dt
 
-covergroup pslverr_cg_df(input int i, input apb_sequence_item_mon cov);
-	option.name = (i == OK) ?  "OK" :
-                (i == ERROR)? "ERROR" :
-                "Invalid";
-	option.per_instance = 1;
-	df: coverpoint cov.pslverr {
-		bins dir[] = {i};
-	}
-endgroup : pslverr_cg_df
+// covergroup pslverr_cg_df(input int i, input apb_sequence_item_mon cov);
+// 	option.name = (i == OK) ?  "OK" :
+//                 (i == ERROR)? "ERROR" :
+//                 "Invalid";
+// 	option.per_instance = 1;
+// 	df: coverpoint cov.pslverr {
+// 		bins dir[] = {i};
+// 	}
+// endgroup : pslverr_cg_df
 
-covergroup pslverr_cg_dt(input int i, input int k, input apb_sequence_item_mon cov);
-	option.name = ((i == OK) && (k == ERROR))  ? "OK => ERROR" :
-                ((i == ERROR)  && (k == OK)) ? "ERROR  => OK":
-                ((i == OK) && (k == OK)) ?   "OK => OK":
-                ((i == ERROR) && (k == ERROR)) ? "ERROR  => ERROR":
-                  "Invalid";
-	option.per_instance = 1;
-	df: coverpoint cov.pslverr {
-		bins dir[] = (i => k);
-	}
-endgroup : pslverr_cg_dt
+// covergroup pslverr_cg_dt(input int i, input int k, input apb_sequence_item_mon cov);
+// 	option.name = ((i == OK) && (k == ERROR))  ? "OK => ERROR" :
+//                 ((i == ERROR)  && (k == OK)) ? "ERROR  => OK":
+//                 ((i == OK) && (k == OK)) ?   "OK => OK":
+//                 ((i == ERROR) && (k == ERROR)) ? "ERROR  => ERROR":
+//                   "Invalid";
+// 	option.per_instance = 1;
+// 	df: coverpoint cov.pslverr {
+// 		bins dir[] = (i => k);
+// 	}
+// endgroup : pslverr_cg_dt
 
 class apb_tog_df_cov_cg#(type T = int, string type_name) extends uvm_component;
   `uvm_component_param_utils(apb_tog_df_cov_cg#(T, type_name))
@@ -211,64 +211,39 @@ class apb_coverage extends uvm_component;
       bins delay_gt_5      = {[6:$]};
     }
 
-      response_x_direction : cross response, direction;
-      
-      trans_direction : coverpoint item.dir {
-        option.comment = "Transitions of APB direction";
-        bins direction_trans[] = (READ, WRITE => READ, WRITE);
-      }
-      
-
-  endgroup : cover_item
-
- covergroup time_b4_txn_cg with function sample(apb_sequence_item_mon cov);
-    // 1: Number Cycles Before Transaction
-    LONG_txn: coverpoint cov.cycles_b4_item  {
-      bins LONG = {[20:$]};
-    }
-    SHORT_txn: coverpoint cov.cycles_b4_item  {
-      bins SHORT = {[1:5]};
-    }
-    MEDIUM_txn: coverpoint cov.cycles_b4_item  {
-      bins MEDIUM = {[5:20]};
-    }
-  endgroup : time_b4_txn_cg
-
- covergroup txn_len_cg with function sample(apb_sequence_item_mon cov);
-    // 2: Transaction Length
-    LONG_txn: coverpoint cov.transaction_length  {
-      bins LONG = {[20:$]};
-    }
-    SHORT_txn: coverpoint cov.transaction_length  {
-      bins SHORT = {[1:5]};
-    }
-    MEDIUM_txn: coverpoint cov.transaction_length  {
-      bins MEDIUM = {[5:20]};
-    }
-  endgroup : txn_len_cg
-
-
-  covergroup addr_df_cg with function sample(apb_sequence_item_mon cov);
-    df: coverpoint cov.addr  {
+    reg_address_access: coverpoint item.addr{
+      option.comment = "Register Address Values";
       bins CTRL    = {CTRL_ADDR};
       bins STATUS  = {STATUS_ADDR};
       bins IRQEN   = {IRQEN_ADDR};
       bins IRQ     = {IRQ_ADDR};
     }
-  endgroup
 
-  covergroup dir_repe_cg with function sample(apb_sequence_item_mon cov);
-    // 2: Repeated operations
-    dir_repeat: coverpoint cov.dir  {
-      bins dir_repeats[] = ([READ:WRITE] [* 5]);
+    direction_repittion: coverpoint item.dir{
+      option.comment = "Direction repition across multiple transfers";
+      bins dir_repeats[] = ([READ:WRITE] {* 5});
     }
+
     ready_repeat: coverpoint cov.dir  {
+      option.comment = "PREADY repition across multiple transfers";
       bins READY_repeats[] = ([NREADY:READY] [* 5]);
     }
+
     error_repeat: coverpoint cov.dir  {
+      option.comment = "Error response repition across multiple transfers";
       bins ERROR_repeats[] = ([OK:ERROR] [* 5]);
     }
-  endgroup : dir_repe_cg
+    
+
+    response_x_direction : cross response, direction;
+  
+    trans_direction : coverpoint item.dir {
+      option.comment = "Transitions of APB direction";
+      bins direction_trans[] = (READ, WRITE => READ, WRITE);
+    }
+      
+
+  endgroup : cover_item
 
   //---------------------------------------
   // Constructor
@@ -287,28 +262,22 @@ class apb_coverage extends uvm_component;
     // Create coverage groups 
 
       `uvm_info(get_type_name(), "Coverage for APB Agent is Turned On", UVM_LOW)      
-      foreach(pwdata_df_tog_cg_bits[i]) pwdata_df_tog_cg_bits[i] = new(1<<i,output_cov_copied);
-      foreach(pwdata_dt_tog_cg_bits[i]) pwdata_dt_tog_cg_bits[i] = new(1<<i,output_cov_copied);
+      // foreach(pwdata_df_tog_cg_bits[i]) pwdata_df_tog_cg_bits[i] = new(1<<i,output_cov_copied);
+      // foreach(pwdata_dt_tog_cg_bits[i]) pwdata_dt_tog_cg_bits[i] = new(1<<i,output_cov_copied);
 
-      foreach(addr_cg_dt_vals[i,j]) addr_cg_dt_vals[i][j] = new(i, j, output_cov_copied);
+      // foreach(addr_cg_dt_vals[i,j]) addr_cg_dt_vals[i][j] = new(i, j, output_cov_copied);
 
-      foreach(pwrite_cg_df_vals[i])     pwrite_cg_df_vals[i] 	  = new(i, output_cov_copied);
-      foreach(pwrite_cg_dt_vals[i,k])   pwrite_cg_dt_vals[i][k] = new(i, k, output_cov_copied);
+      // foreach(pwrite_cg_df_vals[i])     pwrite_cg_df_vals[i] 	  = new(i, output_cov_copied);
+      // foreach(pwrite_cg_dt_vals[i,k])   pwrite_cg_dt_vals[i][k] = new(i, k, output_cov_copied);
 
-      foreach(pslverr_cg_df_vals[i])     pslverr_cg_df_vals[i] 	  = new(i, output_cov_copied);
-      foreach(pslverr_cg_dt_vals[i,k])   pslverr_cg_dt_vals[i][k] = new(i, k, output_cov_copied);
+      // foreach(pslverr_cg_df_vals[i])     pslverr_cg_df_vals[i] 	  = new(i, output_cov_copied);
+      // foreach(pslverr_cg_dt_vals[i,k])   pslverr_cg_dt_vals[i][k] = new(i, k, output_cov_copied);
 
-      foreach(pready_cg_df_vals[i])     pready_cg_df_vals[i] 	  = new(i, output_cov_copied);
-      foreach(pready_cg_dt_vals[i,k])   pready_cg_dt_vals[i][k] = new(i, k, output_cov_copied);
+      // foreach(pready_cg_df_vals[i])     pready_cg_df_vals[i] 	  = new(i, output_cov_copied);
+      // foreach(pready_cg_dt_vals[i,k])   pready_cg_dt_vals[i][k] = new(i, k, output_cov_copied);
 
       cover_item = new();
 	    cover_item.set_inst_name($sformatf("%s_%s", get_full_name(), "cover_item"));
-
-      dir_repe_cg     = new();
-      txn_len_cg      = new();
-      time_b4_txn_cg  = new();
-      addr_df_cg      = new();
-
    
   endfunction : new
 
@@ -333,6 +302,8 @@ class apb_coverage extends uvm_component;
     foreach(paddr_tog_dt[i]) paddr_tog_dt[i] = apb_tog_dt_cov_cg#(apb_addr, "paddr_tog_dt")::type_id::create($sformatf("padd_tog_dt[%0d]", i-1), this);
     
     foreach(pwdata_tog_df[i]) pwdata_tog_df[i] = apb_tog_df_cov_cg#(apb_data, "pwdata_tog_df")::type_id::create($sformatf("pwdata_tog_df[%0d]", i-1), this);
+    foreach(pwdata_tog_dt[i]) pwdata_tog_dt[i] = apb_tog_df_cov_cg#(apb_data, "pwdata_tog_dt")::type_id::create($sformatf("pwdata_tog_dt[%0d]", i-1), this);
+
   endfunction: build_phase
 
   //---------------------------------------
@@ -386,27 +357,25 @@ class apb_coverage extends uvm_component;
       foreach(paddr_tog_dt[i]) paddr_tog_dt[i].sample(output_cov_copied.addr, i);
 
       foreach(pwdata_tog_df[i]) pwdata_tog_df[i].sample(output_cov_copied.data, i);
+      foreach(pwdata_tog_dt[i]) pwdata_tog_dt[i].sample(output_cov_copied.data, i);
       
       foreach(pwdata_df_tog_cg_bits[i]) pwdata_df_tog_cg_bits[i].sample();
-      foreach(pwdata_dt_tog_cg_bits[i]) pwdata_dt_tog_cg_bits[i].sample();
+      // foreach(pwdata_dt_tog_cg_bits[i]) pwdata_dt_tog_cg_bits[i].sample();
       
-      foreach(addr_cg_dt_vals[i,j]) addr_cg_dt_vals[i][j].sample();
+      // foreach(addr_cg_dt_vals[i,j]) addr_cg_dt_vals[i][j].sample();
 
-      foreach(pwrite_cg_df_vals[i]) pwrite_cg_df_vals[i].sample();
-      foreach(pwrite_cg_dt_vals[i,j]) pwrite_cg_dt_vals[i][j].sample();
+      // foreach(pwrite_cg_df_vals[i]) pwrite_cg_df_vals[i].sample();
+      // foreach(pwrite_cg_dt_vals[i,j]) pwrite_cg_dt_vals[i][j].sample();
 
-      foreach(pslverr_cg_df_vals[i]) pslverr_cg_df_vals[i].sample();
-      foreach(pslverr_cg_dt_vals[i,j]) pslverr_cg_dt_vals[i][j].sample();
+      // foreach(pslverr_cg_df_vals[i]) pslverr_cg_df_vals[i].sample();
+      // foreach(pslverr_cg_dt_vals[i,j]) pslverr_cg_dt_vals[i][j].sample();
 
-      foreach(pready_cg_df_vals[i]) pready_cg_df_vals[i].sample();
-      foreach(pready_cg_dt_vals[i,j]) pready_cg_dt_vals[i][j].sample();
+      // foreach(pready_cg_df_vals[i]) pready_cg_df_vals[i].sample();
+      // foreach(pready_cg_dt_vals[i,j]) pready_cg_dt_vals[i][j].sample();
 
       cover_item.sample(output_cov_copied);
 
-      dir_repe_cg.sample(output_cov_copied);
-      time_b4_txn_cg.sample(output_cov_copied);
-      txn_len_cg.sample(output_cov_copied);
-      addr_df_cg.sample(output_cov_copied);
+
       // You could add output value checking here if needed
 
       // coverage_target();
@@ -425,24 +394,41 @@ class apb_coverage extends uvm_component;
 
     `uvm_info(get_type_name(), "\nCoverage Report:", UVM_LOW)
     `uvm_info(get_type_name(), $sformatf("TEST_NAME = %s", test_name), UVM_LOW)
-    
-  
-    `uvm_info(get_type_name(), $sformatf("pwrite Repetition         Coverage: %.2f%%", dir_repe_cg.get_coverage()), UVM_LOW)
-    `uvm_info(get_type_name(), $sformatf("Time Before Transactions  Coverage: %.2f%%", time_b4_txn_cg.get_coverage()), UVM_LOW)
-    `uvm_info(get_type_name(), $sformatf("Transaction Length        Coverage: %.2f%%", txn_len_cg.get_coverage()), UVM_LOW)
-    `uvm_info(get_type_name(), $sformatf("paddr df:                 Coverage: %.2f%%", addr_df_cg.get_coverage()), UVM_LOW)
-    `uvm_info(get_type_name(), $sformatf("pwdata df:  Coverage: %.2f%%", pwdata_df_tog_cg_bits[0].get_coverage()), UVM_LOW)
-    `uvm_info(get_type_name(), $sformatf("pwdata dt:  Coverage: %.2f%%", pwdata_dt_tog_cg_bits[0].get_coverage()), UVM_LOW)
-    `uvm_info(get_type_name(), $sformatf("paddr dt:   Coverage: %.2f%%", addr_cg_dt_vals[0][0].get_coverage()), UVM_LOW)
 
-    `uvm_info(get_type_name(), $sformatf("pwrite df:  Coverage: %.2f%%", pwrite_cg_df_vals[0].get_coverage()), UVM_LOW)
-    `uvm_info(get_type_name(), $sformatf("pwrite dt:  Coverage: %.2f%%", pwrite_cg_dt_vals[0][0].get_coverage()), UVM_LOW)
+    `uvm_info(get_type_name(), $sformatf("cover_item                            Coverage: %.2f%%", cover_item.get_inst_coverage()), UVM_LOW)
+    `uvm_info(get_type_name(), $sformatf("Transfer Direction                    Coverage: %.2f%%", cover_item.direction.get_inst_coverage()), UVM_LOW)
+    `uvm_info(get_type_name(), $sformatf("Transfer Response                     Coverage: %.2f%%", cover_item.response.get_inst_coverage()), UVM_LOW)
+    `uvm_info(get_type_name(), $sformatf("Transfer Length                       Coverage: %.2f%%", cover_item.length.get_inst_coverage()), UVM_LOW)  
+    `uvm_info(get_type_name(), $sformatf("Delay Before Transfer                 Coverage: %.2f%%", cover_item.b4_item_delay.get_inst_coverage()), UVM_LOW)  
+    `uvm_info(get_type_name(), $sformatf("Register Access                       Coverage: %.2f%%", cover_item.reg_address_access.get_inst_coverage()), UVM_LOW)  
+    `uvm_info(get_type_name(), $sformatf("Transfer Direction Repeition          Coverage: %.2f%%", cover_item.direction_repittion.get_inst_coverage()), UVM_LOW) 
+    `uvm_info(get_type_name(), $sformatf("Ready Transfer Repetition             Coverage: %.2f%%", cover_item.ready_repeat.get_inst_coverage()), UVM_LOW)  
+    `uvm_info(get_type_name(), $sformatf("Error Transfer Repetition             Coverage: %.2f%%", cover_item.error_repeat.get_inst_coverage()), UVM_LOW)  
+    `uvm_info(get_type_name(), $sformatf("Transfer Direction                    Coverage: %.2f%%", cover_item.trans_direction.get_inst_coverage()), UVM_LOW)  
+ 
+    `uvm_info(get_type_name(), $sformatf("pwrite Repetition                     Coverage: %.2f%%", cover_item.length.get_inst_coverage()), UVM_LOW)  
+    `uvm_info(get_type_name(), $sformatf("pwrite Repetition                     Coverage: %.2f%%", dir_repe_cg.get_inst_coverage()), UVM_LOW)
+    `uvm_info(get_type_name(), $sformatf("Time Before Transactions              Coverage: %.2f%%", time_b4_txn_cg.get_inst_coverage()), UVM_LOW)
+    `uvm_info(get_type_name(), $sformatf("Transaction Length                    Coverage: %.2f%%", txn_len_cg.get_inst_coverage()), UVM_LOW)
+    `uvm_info(get_type_name(), $sformatf("paddr df:                             Coverage: %.2f%%", addr_df_cg.get_inst_coverage()), UVM_LOW)
 
-    `uvm_info(get_type_name(), $sformatf("pslverr df:  Coverage: %.2f%%", pslverr_cg_df_vals[0].get_coverage()), UVM_LOW)
-    `uvm_info(get_type_name(), $sformatf("pslverr dt:  Coverage: %.2f%%", pslverr_cg_dt_vals[0][0].get_coverage()), UVM_LOW)
+    `uvm_info(get_type_name(), $sformatf("Paddr bits toggle df:                 Coverage: %.2f%%", paddr_tog_df.get_coverage()), UVM_LOW)
+    `uvm_info(get_type_name(), $sformatf("Paddr bits toggle dt:                 Coverage: %.2f%%", paddr_tog_dt.get_coverage()), UVM_LOW)
+    `uvm_info(get_type_name(), $sformatf("PWdata bits toggle df:                Coverage: %.2f%%", pwdata_tog_df.get_coverage()), UVM_LOW)
+    `uvm_info(get_type_name(), $sformatf("PWdata bits toggle dt:                Coverage: %.2f%%", pwdata_tog_dt.get_coverage()), UVM_LOW)
 
-    `uvm_info(get_type_name(), $sformatf("pready df:  Coverage: %.2f%%", pready_cg_df_vals[0].get_coverage()), UVM_LOW)
-    `uvm_info(get_type_name(), $sformatf("pready dt:  Coverage: %.2f%%", pready_cg_dt_vals[0][0].get_coverage()), UVM_LOW)
+    // `uvm_info(get_type_name(), $sformatf("pwdata df:  Coverage: %.2f%%", pwdata_df_tog_cg_bits[0].get_coverage()), UVM_LOW)
+    // `uvm_info(get_type_name(), $sformatf("pwdata dt:  Coverage: %.2f%%", pwdata_dt_tog_cg_bits[0].get_coverage()), UVM_LOW)
+    // `uvm_info(get_type_name(), $sformatf("paddr dt:   Coverage: %.2f%%", addr_cg_dt_vals[0][0].get_coverage()), UVM_LOW)
+
+    // `uvm_info(get_type_name(), $sformatf("pwrite df:  Coverage: %.2f%%", pwrite_cg_df_vals[0].get_coverage()), UVM_LOW)
+    // `uvm_info(get_type_name(), $sformatf("pwrite dt:  Coverage: %.2f%%", pwrite_cg_dt_vals[0][0].get_coverage()), UVM_LOW)
+
+    // `uvm_info(get_type_name(), $sformatf("pslverr df:  Coverage: %.2f%%", pslverr_cg_df_vals[0].get_coverage()), UVM_LOW)
+    // `uvm_info(get_type_name(), $sformatf("pslverr dt:  Coverage: %.2f%%", pslverr_cg_dt_vals[0][0].get_coverage()), UVM_LOW)
+
+    // `uvm_info(get_type_name(), $sformatf("pready df:  Coverage: %.2f%%", pready_cg_df_vals[0].get_coverage()), UVM_LOW)
+    // `uvm_info(get_type_name(), $sformatf("pready dt:  Coverage: %.2f%%", pready_cg_dt_vals[0][0].get_coverage()), UVM_LOW)
 
     `uvm_info(get_type_name(), $sformatf("Total Coverage: %.2f%%", $get_coverage()), UVM_LOW)  
     
