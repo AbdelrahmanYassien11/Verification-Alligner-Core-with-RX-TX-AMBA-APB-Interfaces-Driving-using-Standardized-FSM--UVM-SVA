@@ -16,9 +16,9 @@ class apb_tog_df_cov_cg#(type T = int, string type_name) extends uvm_component;
     endfunction : collect_coverage
 
     //Function used to sample the information
-    virtual function void sample(T val, int unsigned i);
+    virtual function void sample(T val, int unsigned i, int unsigned shifted_val);
     	tog_cov.set_inst_name($sformatf("%0s[%0d]", type_name, i));
-      tog_cov.sample(val, 16'b1 << i);
+      tog_cov.sample(val, shifted_val << i);
     endfunction : sample
 
 endclass : apb_tog_df_cov_cg
@@ -44,9 +44,9 @@ class apb_tog_dt_cov_cg#(type T = int, string type_name) extends uvm_component;
     endfunction : collect_coverage
 
     //Function used to sample the information
-    virtual function void sample(T val, int unsigned i);
+    virtual function void sample(T val, int unsigned i, int unsigned shifted_val);
     	dt_tog.set_inst_name($sformatf("%0s[%0d]", type_name, i));
-      dt_tog.sample(val, 16'b1 << i);
+      dt_tog.sample(val, shifted_val << i);
     endfunction : sample
 
 endclass : apb_tog_dt_cov_cg
@@ -265,11 +265,11 @@ class apb_coverage extends uvm_component implements apb_reset_handler;
       // Increment transaction counter
       count_trans++;
 
-      foreach(paddr_tog_df[i]) paddr_tog_df[i].sample(output_cov_copied.addr, i);
-      foreach(paddr_tog_dt[i]) paddr_tog_dt[i].sample(output_cov_copied.addr, i);
+      foreach(paddr_tog_df[i]) paddr_tog_df[i].sample(output_cov_copied.addr, i, `AY_APB_MAX_ADDR_WIDTH'(1'b1));
+      foreach(paddr_tog_dt[i]) paddr_tog_dt[i].sample(output_cov_copied.addr, i, `AY_APB_MAX_ADDR_WIDTH'(1'b1));
 
-      foreach(pwdata_tog_df[i]) pwdata_tog_df[i].sample(output_cov_copied.data, i);
-      foreach(pwdata_tog_dt[i]) pwdata_tog_dt[i].sample(output_cov_copied.data, i);
+      foreach(pwdata_tog_df[i]) pwdata_tog_df[i].sample(output_cov_copied.data, i, `AY_APB_MAX_DATA_WIDTH'(1'b1));
+      foreach(pwdata_tog_dt[i]) pwdata_tog_dt[i].sample(output_cov_copied.data, i, `AY_APB_MAX_DATA_WIDTH'(1'b1));
 
       cover_item.sample(output_cov_copied);
 

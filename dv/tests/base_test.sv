@@ -71,8 +71,8 @@ class apb_base_test extends uvm_test;
     
     base_seq.start(seqr);
     base_seq.start(seqr);
-    // base_seq.start(seqr);
-    // base_seq.start(seqr);
+    base_seq.start(seqr);
+    base_seq.start(seqr);
 
     `uvm_info(get_type_name(), "Base test completed", UVM_MEDIUM)
    
