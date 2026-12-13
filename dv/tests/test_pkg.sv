@@ -10,21 +10,21 @@
  * This file is part of the verification of AMBA APB Project.
   ******************************************************************/
 
-`ifndef AY_APB_TEST_PKG
-`define AY_APB_TEST_PKG
+`ifndef AY_TEST_PKG
+`define AY_TEST_PKG
 
     `include "uvm_macros.svh"
 
-    package apb_test_pkg;
+    package test_pkg;
 
         import uvm_pkg::*;
         import apb_agt_pkg::*;
-        import apb_env_pkg::*;
+        import env_pkg::*;
 
         `include "test_config.sv"
         `include "base_test.sv"
         `include "one_random_test.sv"
         `include "write_read_test.sv"
 
-    endpackage : apb_test_pkg
+    endpackage : test_pkg
 `endif

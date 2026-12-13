@@ -11,10 +11,10 @@
   ******************************************************************/
 
 
-`ifndef AY_APB_ENV_PKG
-`define AY_APB_ENV_PKG
+`ifndef AY_ENV_PKG
+`define AY_ENV_PKG
     `include "uvm_macros.svh"
-    package apb_env_pkg;
+    package env_pkg;
 
         import uvm_pkg::*;
         import apb_agt_pkg::*;
@@ -25,6 +25,6 @@
         `include "write_read_sequence.sv"
 
         `include "env.sv"
-    endpackage : apb_env_pkg
+    endpackage : env_pkg
 
 `endif
