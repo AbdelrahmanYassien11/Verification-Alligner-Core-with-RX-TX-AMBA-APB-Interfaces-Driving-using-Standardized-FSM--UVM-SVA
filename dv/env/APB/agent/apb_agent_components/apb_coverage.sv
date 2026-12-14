@@ -52,7 +52,7 @@ class apb_tog_dt_cov_cg#(type T = int, string type_name) extends uvm_component;
 endclass : apb_tog_dt_cov_cg
 
 
-class apb_coverage extends uvm_component implements apb_reset_handler;
+class apb_coverage extends uvm_component implements reset_handler;
 
   //Wrapper over the toggle data frame and data transition coverage of different busses
   apb_tog_df_cov_cg#(apb_addr, "paddr_tog_df") paddr_tog_df[`AY_APB_MAX_ADDR_WIDTH];

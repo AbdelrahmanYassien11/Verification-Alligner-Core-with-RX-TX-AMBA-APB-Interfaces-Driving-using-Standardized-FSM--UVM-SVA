@@ -10,15 +10,16 @@
  * Copyright (c) [2025] Abdelrahman Yassien. All Rights Reserved.
  * This file is part of the verification of AMBA rx Project.
   ******************************************************************/
-`ifndef AY_RX_TYPES
-`define AY_RX_TYPES
+`ifndef AY_MD_TYPES
+`define AY_MD_TYPES
 
-  typedef virtual rx_if rx_vif;
+  typedef virtual md_if md_vif;
 
   // CONTROL
-  typedef enum logic {RESETING = 0, WORKING = 1}   reset_n;
-  typedef enum logic {VALID = 1, INVALID = 0}      rx_valid;
-  typedef enum logic {OK = 0, ERROR = 1}           rx_err;
-  typedef enum logic {NREADY = 0, READY = 1}       rx_ready;
+  typedef enum logic {RESETING = 0, WORKING = 1}                            reset_e;
+  typedef enum logic {VALID = 1, INVALID = 0}                               md_valid_e;
+  typedef enum logic {OK = 0, ERROR = 1}                                    md_err_e;
+  typedef enum logic {NREADY = 0, READY = 1}                                md_ready_e;
+  typedef enum logic {ILLEGAL = 0, BYTE = 1, HALF_WORD = 2, THREE_BYTES = 3, WORD = 4}   md_size_e;
 
 `endif

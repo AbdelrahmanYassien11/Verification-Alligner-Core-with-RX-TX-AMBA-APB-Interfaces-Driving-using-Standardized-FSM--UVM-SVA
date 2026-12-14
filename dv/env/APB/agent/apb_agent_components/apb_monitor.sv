@@ -13,7 +13,7 @@
 `ifndef AY_APB_MON
 `define AY_APB_MON
 
-    class apb_monitor extends uvm_monitor implements apb_reset_handler;
+    class apb_monitor extends uvm_monitor implements reset_handler;
     `uvm_component_utils(apb_monitor)
 
     local apb_vif vif;

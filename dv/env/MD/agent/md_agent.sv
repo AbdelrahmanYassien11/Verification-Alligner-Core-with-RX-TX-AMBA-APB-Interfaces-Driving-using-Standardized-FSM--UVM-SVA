@@ -1,19 +1,19 @@
 /******************************************************************
- * File:   rx_agt.sv
+ * File:   md_agt.sv
  * Author: Abdelrahman Yassien
  * Email:  Abdelrahman.Yassien11@gmail.com
  * Date:   01/10/2025
- * Description: This file is the rx agt, where the rx
+ * Description: This file is the md agt, where the md
  *              agt's logic is implemented as well as needed 
  *              TLM connections.
  * 
  * Copyright (c) [2025] Abdelrahman Yassien. All Rights Reserved.
- * This file is part of the verification of AMBA rx Project.
+ * This file is part of the verification of AMBA md Project.
   ******************************************************************/
 `ifndef AY_MD_AGT
 `define AY_MD_AGT
 
-    class md_agent extends uvm_agent implements apb_reset_handler;
+    class md_agent#(int unsigned DATA_WIDTH = 32) extends uvm_agent implements reset_handler;
     `uvm_component_utils(md_agent)
 
     md_agent_config md_agt_cfg;
@@ -31,27 +31,25 @@
     // Build phase for component creation, initialization & Setters
     //-------------------------------------------------------------
         function void build_phase(uvm_phase phase);
-            rx_vif vif;
+            md_vif vif;
             super.build_phase(phase);
 
              //Creating Agent Config File Instance
             md_agt_cfg = md_agent_config::type_id::create("md_agt_cfg", this);
             
             // //Getting Virtual Interface Instance
-            // if(!uvm_config_db#(virtual rx_if)::get(this, "", "vif", vif)) begin
-            //     `uvm_fatal(get_type_name(), $sformatf("Could not get from the database the rx virtual interface using name"))
+            // if(!uvm_config_db#(virtual md_if)::get(this, "", "vif", vif)) begin
+            //     `uvm_fatal(get_type_name(), $sformatf("Could not get from the database the md virtual interface using name"))
             // end
             // else begin
-            //     rx_agt_cfg.set_config(vif);
+            //     md_agt_cfg.set_config(vif);
             // end           
         endfunction : build_phase
 
     //---------------------------------------------------------
     // Connect Phase to connect the agtiornment TLM Components
     //---------------------------------------------------------
-        function void connect_phase(uvm_phase phase);
-            rx_vif vif;
-            
+        function void connect_phase(uvm_phase phase);            
             super.connect_phase(phase);
         endfunction : connect_phase
 
@@ -73,7 +71,7 @@
       get_children(children);
       
       foreach(children[idx]) begin
-        rx_reset_handler reset_handler;
+        md_reset_handler reset_handler;
         
         if($cast(reset_handler, children[idx])) begin
           reset_handler.handle_reset(phase);
@@ -89,6 +87,6 @@
       end
     endtask
 
-    endclass : rx_agent
+    endclass : md_agent
 
 `endif

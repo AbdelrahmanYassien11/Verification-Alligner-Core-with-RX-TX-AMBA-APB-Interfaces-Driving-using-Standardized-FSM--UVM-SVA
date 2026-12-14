@@ -1,5 +1,5 @@
 +incdir+configs
-+incdir+env/APB/apb_agent/apb_agent_components
++incdir+env/APB/agent/apb_agent_components
 +incdir+env/APB/header
 +incdir+env/APB/sequence_items
 +incdir+env/APB/sequence
@@ -8,8 +8,13 @@
 +incdir+env/APB/typedefs
 +incdir+env/APB/apb_agent
 +incdir+env/APB/tests
-+incdir+env/RX
-+incdir+env/TX
++incdir+env/MD
++incdir+env/MD/agent/agent_components
++incdir+env/MD/config
++incdir+env/MD/header
++incdir+env/MD/interfaces
++incdir+env/MD/sequence_items
++incdir+env/MD/typedefs
 +incdir+env
 +incdir+tests
 

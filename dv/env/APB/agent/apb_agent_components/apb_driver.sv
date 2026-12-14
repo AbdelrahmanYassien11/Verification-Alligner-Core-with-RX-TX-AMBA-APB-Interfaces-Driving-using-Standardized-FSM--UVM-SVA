@@ -13,7 +13,7 @@
 `ifndef AY_APB_DRV
 `define AY_APB_DRV
 
-    class apb_driver extends uvm_driver#(apb_sequence_item_drv, apb_sequence_item_mon) implements apb_reset_handler;
+    class apb_driver extends uvm_driver#(apb_sequence_item_drv, apb_sequence_item_mon) implements reset_handler;
     `uvm_component_utils(apb_driver)
 
     local apb_vif vif;
