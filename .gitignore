@@ -4,3 +4,5 @@ vsim*
 transcript*
 test_trans*
 dump*
+rx_agent_components
+tx_agent_components

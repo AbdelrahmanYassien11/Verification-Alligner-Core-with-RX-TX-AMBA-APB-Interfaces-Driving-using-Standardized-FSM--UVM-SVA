@@ -20,6 +20,7 @@
 
 env/APB/interfaces/apb_if.sv
 env/APB/apb_agt_pkg.sv
+env/MD/md_agt_pkg.sv
 
 
 env/env_pkg.sv

@@ -71,21 +71,13 @@
       get_children(children);
       
       foreach(children[idx]) begin
-        md_reset_handler reset_handler;
+        reset_handler rst_handler;
         
-        if($cast(reset_handler, children[idx])) begin
-          reset_handler.handle_reset(phase);
+        if($cast(rst_handler, children[idx])) begin
+          rst_handler.handle_reset(phase);
         end
       end
     endfunction
-    
-    virtual task run_phase(uvm_phase phase);
-      forever begin
-        wait_reset_start();
-        handle_reset(phase);
-        wait_reset_end();
-      end
-    endtask
 
     endclass : md_agent
 

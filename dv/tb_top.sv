@@ -30,20 +30,36 @@
     always #5ns clk = ~clk;
 
     apb_if apb_inf(.clk(clk));
+    md_if  rx_inf(.clk(clk));
+    md_if  tx_inf(.clk(clk));
 
     // Instantiate the DUT
     cfs_aligner dut(
-        .clk        (clk),
-        .reset_n    (apb_inf.preset_n),
+        .clk            (clk),
+        .reset_n        (apb_inf.preset_n),
         
-        .paddr      (apb_inf.paddr),
-        .pwrite     (apb_inf.pwrite),
-        .psel       (apb_inf.psel),
-        .penable    (apb_inf.penable),
-        .pwdata     (apb_inf.pwdata),
-        .pready     (apb_inf.pready),
-        .prdata     (apb_inf.prdata),
-        .pslverr    (apb_inf.pslverr)
+        .paddr          (apb_inf.paddr),
+        .pwrite         (apb_inf.pwrite),
+        .psel           (apb_inf.psel),
+        .penable        (apb_inf.penable),
+        .pwdata         (apb_inf.pwdata),
+        .pready         (apb_inf.pready),
+        .prdata         (apb_inf.prdata),
+        .pslverr        (apb_inf.pslverr),
+        .md_rx_clk      (clk),
+        .md_rx_valid    (rx_inf.valid),
+        .md_rx_data     (rx_inf.data),
+        .md_rx_offset   (rx_inf.offset),    
+        .md_rx_size     (rx_inf.size),
+        .md_rx_ready    (rx_inf.ready),    
+        .md_rx_err      (rx_inf.err),
+        .md_tx_clk      (clk),
+        .md_tx_valid    (tx_inf.valid),    
+        .md_tx_data     (tx_inf.data),
+        .md_tx_offset   (tx_inf.offset),    
+        .md_tx_size     (tx_inf.size),
+        .md_tx_ready    (tx_inf.ready),    
+        .md_tx_err      (tx_inf.err)
     );
 
     initial begin
@@ -66,6 +82,8 @@
         $dumpfile("dump.vcd");
         $dumpvars;
         uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top.env.agt", "vif", apb_inf);
+        uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top.env.rx_agt", "vif", rx_inf);
+        uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top.env.tx_agt", "vif", tx_inf);
 
         run_test();
     end 

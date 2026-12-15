@@ -16,10 +16,10 @@
   typedef virtual md_if md_vif;
 
   // CONTROL
-  typedef enum logic {RESETING = 0, WORKING = 1}                            reset_e;
-  typedef enum logic {VALID = 1, INVALID = 0}                               md_valid_e;
-  typedef enum logic {OK = 0, ERROR = 1}                                    md_err_e;
-  typedef enum logic {NREADY = 0, READY = 1}                                md_ready_e;
-  typedef enum logic {ILLEGAL = 0, BYTE = 1, HALF_WORD = 2, THREE_BYTES = 3, WORD = 4}   md_size_e;
+  typedef enum logic {RESETING = 0, WORKING = 1}                                          reset_e;
+  typedef enum logic {VALID = 1, INVALID = 0}                                             md_valid_e;
+  typedef enum logic {OK = 0, ERROR = 1}                                                  md_err_e;
+  typedef enum logic {NREADY = 0, READY = 1}                                              md_ready_e;
+  typedef enum logic {ILLEGAL = 0, BYTE = 1, HALF_WORD = 2, THREE_BYTES = 3, WORD = 4}    md_size_e;
 
 `endif

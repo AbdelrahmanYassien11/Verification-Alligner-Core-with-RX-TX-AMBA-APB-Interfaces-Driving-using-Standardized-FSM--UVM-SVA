@@ -37,6 +37,8 @@
 
         logic md_err;
 
+        logic md_irq;
+
 
     // ============================================
     // ENUMS TO VIEW VALUES IN WAVEFORM
