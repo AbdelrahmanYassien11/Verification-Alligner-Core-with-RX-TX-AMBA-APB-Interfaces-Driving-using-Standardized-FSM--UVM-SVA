@@ -23,7 +23,7 @@
     module apb_tb_top();
     
     import uvm_pkg::*;
-    import apb_test_pkg::*;
+    import test_pkg::*;
 
     bit clk;
 
@@ -46,20 +46,20 @@
         .pready         (apb_inf.pready),
         .prdata         (apb_inf.prdata),
         .pslverr        (apb_inf.pslverr),
-        .md_rx_clk      (clk),
-        .md_rx_valid    (rx_inf.valid),
-        .md_rx_data     (rx_inf.data),
-        .md_rx_offset   (rx_inf.offset),    
-        .md_rx_size     (rx_inf.size),
-        .md_rx_ready    (rx_inf.ready),    
-        .md_rx_err      (rx_inf.err),
-        .md_tx_clk      (clk),
-        .md_tx_valid    (tx_inf.valid),    
-        .md_tx_data     (tx_inf.data),
-        .md_tx_offset   (tx_inf.offset),    
-        .md_tx_size     (tx_inf.size),
-        .md_tx_ready    (tx_inf.ready),    
-        .md_tx_err      (tx_inf.err)
+
+        .md_rx_valid    (rx_inf.md_valid),
+        .md_rx_data     (rx_inf.md_data),
+        .md_rx_offset   (rx_inf.md_offset),    
+        .md_rx_size     (rx_inf.md_size),
+        .md_rx_ready    (rx_inf.md_ready),    
+        .md_rx_err      (rx_inf.md_err),
+
+        .md_tx_valid    (tx_inf.md_valid),    
+        .md_tx_data     (tx_inf.md_data),
+        .md_tx_offset   (tx_inf.md_offset),    
+        .md_tx_size     (tx_inf.md_size),
+        .md_tx_ready    (tx_inf.md_ready),    
+        .md_tx_err      (tx_inf.md_err)
     );
 
     initial begin
@@ -82,8 +82,8 @@
         $dumpfile("dump.vcd");
         $dumpvars;
         uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top.env.agt", "vif", apb_inf);
-        uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top.env.rx_agt", "vif", rx_inf);
-        uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top.env.tx_agt", "vif", tx_inf);
+        uvm_config_db#(virtual md_if)::set(null, "uvm_test_top.env.rx_agt", "vif", rx_inf);
+        uvm_config_db#(virtual md_if)::set(null, "uvm_test_top.env.tx_agt", "vif", tx_inf);
 
         run_test();
     end 

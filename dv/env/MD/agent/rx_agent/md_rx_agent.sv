@@ -13,7 +13,7 @@
 `ifndef AY_RX_AGT
 `define AY_RX_AGT
 
-    class rx_agent extends uvm_agent implements reset_handler;
+    class rx_agent extends md_agent;
     `uvm_component_utils(rx_agent)
 
     // rx_driver      drv;

@@ -11,12 +11,12 @@
  * This file is part of the verification of AMBA APB Project.
   ******************************************************************/
 
-`ifndef AY_MD_TX_SEQ_ITEM_BASE
-`define AY_MD_TX_SEQ_ITEM_BASE
-    class md_tx_base_sequence_item extends uvm_sequence_item;
+`ifndef AY_MD_SEQ_ITEM_BASE
+`define AY_MD_SEQ_ITEM_BASE
+    class md_base_sequence_item extends uvm_sequence_item;
 
 
-        `uvm_object_utils_begin(md_tx_base_sequence_item)
+        `uvm_object_utils_begin(md_base_sequence_item)
             // md Inputs
             // `uvm_field_enum(apb_dir, dir, UVM_ALL_ON)
         `uvm_object_utils_end
@@ -33,5 +33,5 @@
         //     return s;
         // endfunction : convert2string
 
-    endclass : md_tx_base_sequence_item
+    endclass : md_base_sequence_item
 `endif

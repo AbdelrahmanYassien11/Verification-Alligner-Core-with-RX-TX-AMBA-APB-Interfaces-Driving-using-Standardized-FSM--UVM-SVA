@@ -21,7 +21,7 @@
         `include "md_defines.svh"
         `include "md_types.sv"
         `include "rst_handler.sv"
-        `include "apb_base_sequence_item.sv"
+        `include "md_base_sequence_item.sv"
         `include "md_agent_config.sv"
 
 

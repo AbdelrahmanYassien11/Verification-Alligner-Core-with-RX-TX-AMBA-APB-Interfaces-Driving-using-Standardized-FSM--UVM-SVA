@@ -13,7 +13,7 @@
 `ifndef AY_TX_AGT
 `define AY_TX_AGT
 
-    class tx_agent extends uvm_agent implements reset_handler;
+    class tx_agent extends md_agent implements reset_handler;
     `uvm_component_utils(tx_agent)
 
     // tx_driver      drv;
