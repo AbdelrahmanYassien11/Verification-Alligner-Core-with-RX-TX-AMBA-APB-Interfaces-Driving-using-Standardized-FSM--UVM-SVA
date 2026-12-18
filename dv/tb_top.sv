@@ -20,7 +20,7 @@
 
 `include "uvm_macros.svh"
 
-    module apb_tb_top();
+    module tb_top();
     
     import uvm_pkg::*;
     import test_pkg::*;
@@ -30,8 +30,8 @@
     always #5ns clk = ~clk;
 
     apb_if apb_inf(.clk(clk));
-    md_if  rx_inf(.clk(clk));
-    md_if  tx_inf(.clk(clk));
+    rx_md_if  rx_inf(.clk(clk));
+    tx_md_if  tx_inf(.clk(clk));
 
     // Instantiate the DUT
     cfs_aligner dut(
@@ -54,7 +54,7 @@
         .md_rx_ready    (rx_inf.md_ready),    
         .md_rx_err      (rx_inf.md_err),
 
-        .md_tx_valid    (tx_inf.md_valid),    
+        .md_tx_valid    (tx_inf.md_valid),  
         .md_tx_data     (tx_inf.md_data),
         .md_tx_offset   (tx_inf.md_offset),    
         .md_tx_size     (tx_inf.md_size),
@@ -82,10 +82,10 @@
         $dumpfile("dump.vcd");
         $dumpvars;
         uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top.env.agt", "vif", apb_inf);
-        uvm_config_db#(virtual md_if)::set(null, "uvm_test_top.env.rx_agt", "vif", rx_inf);
-        uvm_config_db#(virtual md_if)::set(null, "uvm_test_top.env.tx_agt", "vif", tx_inf);
+        // uvm_config_db#(virtual md_if)::set(null, "uvm_test_top.env.rx_agt", "vif", rx_inf);
+        // uvm_config_db#(virtual md_if)::set(null, "uvm_test_top.env.tx_agt", "vif", tx_inf);
 
         run_test();
     end 
 
-    endmodule : apb_tb_top
+    endmodule : tb_top

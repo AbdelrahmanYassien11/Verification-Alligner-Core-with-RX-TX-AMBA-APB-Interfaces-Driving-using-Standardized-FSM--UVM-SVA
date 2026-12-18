@@ -1,5 +1,5 @@
 # QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
-# Start time: 23:40:25 on Dec 16,2026
+# Start time: 23:04:02 on Dec 17,2026
 # vlog -reportprogress 300 -f rtl.f "+cover" -covercells 
 # -- Compiling module cfs_synch
 # -- Compiling module cfs_synch_fifo
@@ -13,10 +13,10 @@
 # 
 # Top level modules:
 # 	cfs_aligner
-# End time: 23:40:26 on Dec 16,2026, Elapsed time: 0:00:01
+# End time: 23:04:02 on Dec 17,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
-# Start time: 23:40:26 on Dec 16,2026
+# Start time: 23:04:02 on Dec 17,2026
 # vlog -reportprogress 300 -f tb.f "+cover" -covercells 
 # -- Compiling package apb_if_sv_unit
 # -- Compiling interface apb_if
@@ -31,25 +31,25 @@
 # -- Importing package md_agt_pkg
 # -- Compiling package test_pkg
 # -- Importing package env_pkg
-# -- Compiling module apb_tb_top
+# -- Compiling module tb_top
 # -- Importing package test_pkg
 # 
 # Top level modules:
-# 	apb_tb_top
-# End time: 23:40:30 on Dec 16,2026, Elapsed time: 0:00:04
+# 	tb_top
+# End time: 23:04:04 on Dec 17,2026, Elapsed time: 0:00:02
 # Errors: 0, Warnings: 0
 # QuestaSim-64 vopt 2024.1 Compiler 2024.02 Feb  1 2024
 # ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility.
-# Start time: 23:40:34 on Dec 16,2026
-# vopt -reportprogress 300 apb_tb_top -o top_optimized "+acc" "+cover=bcefsx" 
+# Start time: 23:04:04 on Dec 17,2026
+# vopt -reportprogress 300 tb_top -o top_optimized "+acc" "+cover=bcefsx" 
 # 
 # Top level modules:
-# 	apb_tb_top
+# 	tb_top
 # Support of the MGLS_LICENSE_FILE and LM_LICENSE_FILE licensing environment variables will be discontinued starting with the 2025.1 release. Please update to using the SALT_LICENSE_SERVER variable.
 # Please contact Siemens EDA Customer Support (https://support.sw.siemens.com/) for assistance.
 # 
 # Analyzing design...
-# -- Loading module apb_tb_top
+# -- Loading module tb_top
 # -- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
 # -- Importing package test_pkg
 # -- Importing package apb_agt_pkg
@@ -68,36 +68,159 @@
 # -- Loading module cfs_regs
 # -- Loading module cfs_edge_detect
 # ** Warning: (vopt-13408) Code coverage will be disabled for some DUs/packages/classes and source files.
-# Optimizing 22 design-units (inlining 0/18 module instances):
-# -- Optimizing package mtiUvm.questa_uvm_pkg(fast)
-# -- Optimizing package apb_agt_pkg(fast)
-# -- Optimizing package apb_if_sv_unit(fast)
-# -- Optimizing package md_agt_pkg(fast)
-# -- Optimizing package md_if_sv_unit(fast)
-# -- Optimizing package test_pkg(fast)
-# -- Optimizing module cfs_ctrl(fast)
-# -- Optimizing module cfs_regs(fast)
-# -- Optimizing interface md_if(fast__2)
-# -- Optimizing module cfs_synch_fifo(fast)
-# -- Optimizing module cfs_aligner_core(fast)
-# -- Optimizing module cfs_rx_ctrl(fast)
-# -- Optimizing module apb_tb_top(fast)
-# ** Warning: tb_top.sv(37): (vopt-2685) [TFMPC] - Too few port connections for 'dut'.  Expected 23, found 22.
-# ** Warning: tb_top.sv(37): (vopt-2718) [TFMPC] - Missing connection for port 'irq'.
-# -- Optimizing module cfs_aligner(fast)
-# -- Optimizing module cfs_tx_ctrl(fast)
-# -- Optimizing module cfs_edge_detect(fast)
-# -- Optimizing module cfs_synch(fast)
-# -- Optimizing interface apb_if(fast)
-# -- Optimizing interface md_if(fast)
-# -- Optimizing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)(fast)
-# -- Optimizing package env_pkg(fast)
-# -- Optimizing interface apb_if(fast__2)
+# Incremental compilation check found no design-units have changed.
 # Optimized design name is top_optimized
-# End time: 23:40:38 on Dec 16,2026, Elapsed time: 0:00:04
-# Errors: 0, Warnings: 4
-# one_random_test
-# vsim top_optimized -coverage -voptargs="+acc" -solvefaildebug=2 -debugDB "+UVM_TESTNAME=one_random_test" 
-# Start time: 23:40:40 on Dec 16,2026
-# Break key hit
-# can't read "vsimPriv(Server)": no such element in array
+# End time: 23:04:06 on Dec 17,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 2
+# write_read_test
+# vsim top_optimized -coverage -voptargs="+acc" -solvefaildebug=2 -debugDB "+UVM_TESTNAME=write_read_test" 
+# Start time: 23:04:06 on Dec 17,2026
+# Loading sv_std.std
+# Loading work.md_if(fast)
+# Loading mtiUvm.uvm_pkg(fast)
+# Loading work.md_agt_pkg(fast)
+# Loading work.apb_if(fast)
+# Loading work.apb_agt_pkg(fast)
+# Loading work.env_pkg(fast)
+# Loading work.test_pkg(fast)
+# Loading mtiUvm.questa_uvm_pkg(fast)
+# Loading work.tb_top(fast)
+# Loading work.apb_if_sv_unit(fast)
+# Loading work.apb_if(fast__2)
+# Loading work.md_if_sv_unit(fast)
+# Loading work.md_if(fast__2)
+# Loading work.md_if(fast__3)
+# Loading work.cfs_aligner(fast)
+# Loading work.cfs_aligner_core(fast)
+# Loading work.cfs_rx_ctrl(fast)
+# Loading work.cfs_synch(fast)
+# Loading work.cfs_synch_fifo(fast)
+# Loading work.cfs_tx_ctrl(fast)
+# Loading work.cfs_ctrl(fast)
+# Loading work.cfs_regs(fast)
+# Loading work.cfs_edge_detect(fast)
+# Loading C:/questasim64_2024.1/uvm-1.1d\win64\uvm_dpi.dll
+# ** Note: (vsim-8900) Creating design debug database vsim.dbg.
+# It appears vopt was not run with -debugdb option on this design.
+# Advanced Causality and Schematic debug features will not be available.
+do run.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Errors: 0, Warnings: 1
+# QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
+# Start time: 23:50:39 on Dec 18,2026
+# vlog -reportprogress 300 -f rtl.f "+cover" -covercells 
+# -- Compiling module cfs_synch
+# -- Compiling module cfs_synch_fifo
+# -- Compiling module cfs_rx_ctrl
+# -- Compiling module cfs_ctrl
+# -- Compiling module cfs_tx_ctrl
+# -- Compiling module cfs_edge_detect
+# -- Compiling module cfs_regs
+# -- Compiling module cfs_aligner_core
+# -- Compiling module cfs_aligner
+# 
+# Top level modules:
+# 	cfs_aligner
+# End time: 23:50:42 on Dec 18,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
+# Start time: 23:50:43 on Dec 18,2026
+# vlog -reportprogress 300 -f tb.f "+cover" -covercells 
+# -- Compiling package apb_if_sv_unit
+# -- Compiling interface apb_if
+# -- Compiling package md_if_sv_unit
+# -- Compiling interface md_if
+# ** Note: (vlog-2286) env/APB/apb_agt_pkg.sv(15): Using implicit +incdir+C:/questasim64_2024.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+# -- Compiling package apb_agt_pkg
+# -- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+# -- Compiling package md_agt_pkg
+# -- Compiling package env_pkg
+# -- Importing package apb_agt_pkg
+# -- Importing package md_agt_pkg
+# -- Compiling package test_pkg
+# -- Importing package env_pkg
+# -- Compiling module tb_top
+# -- Importing package test_pkg
+# 
+# Top level modules:
+# 	tb_top
+# End time: 23:50:46 on Dec 18,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vopt 2024.1 Compiler 2024.02 Feb  1 2024
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility.
+# Start time: 23:50:48 on Dec 18,2026
+# vopt -reportprogress 300 tb_top -o top_optimized "+acc" "+cover=bcefsx" 
+# 
+# Top level modules:
+# 	tb_top
+# Support of the MGLS_LICENSE_FILE and LM_LICENSE_FILE licensing environment variables will be discontinued starting with the 2025.1 release. Please update to using the SALT_LICENSE_SERVER variable.
+# Please contact Siemens EDA Customer Support (https://support.sw.siemens.com/) for assistance.
+# 
+# Analyzing design...
+# -- Loading module tb_top
+# -- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+# -- Importing package test_pkg
+# -- Importing package apb_agt_pkg
+# -- Importing package env_pkg
+# -- Importing package md_agt_pkg
+# -- Loading package mtiUvm.questa_uvm_pkg
+# -- Loading interface apb_if
+# -- Loading interface md_if
+# -- Loading module cfs_aligner
+# -- Loading module cfs_aligner_core
+# -- Loading module cfs_rx_ctrl
+# -- Loading module cfs_synch
+# -- Loading module cfs_synch_fifo
+# -- Loading module cfs_tx_ctrl
+# -- Loading module cfs_ctrl
+# -- Loading module cfs_regs
+# -- Loading module cfs_edge_detect
+# ** Warning: (vopt-13408) Code coverage will be disabled for some DUs/packages/classes and source files.
+# Incremental compilation check found 19 design-units (out of 23) may be reused.
+# Optimizing 4 design-units (inlining 0/18 module instances):
+# -- Optimizing package md_if_sv_unit(fast)
+# -- Optimizing interface md_if(fast__3)
+# -- Optimizing interface md_if(fast__2)
+# -- Optimizing interface md_if(fast)
+# Optimized design name is top_optimized
+# End time: 23:50:54 on Dec 18,2026, Elapsed time: 0:00:06
+# Errors: 0, Warnings: 2
+# write_read_test
+# End time: 23:51:00 on Dec 18,2026, Elapsed time: 24:46:54
+# Errors: 0, Warnings: 0
+# vsim top_optimized -coverage -voptargs="+acc" -solvefaildebug=2 -debugDB "+UVM_TESTNAME=write_read_test" 
+# Start time: 23:51:02 on Dec 18,2026
+# Loading sv_std.std
+# Loading work.md_if(fast)
+# Loading mtiUvm.uvm_pkg(fast)
+# Loading work.md_agt_pkg(fast)
+# Loading work.apb_if(fast)
+# Loading work.apb_agt_pkg(fast)
+# Loading work.env_pkg(fast)
+# Loading work.test_pkg(fast)
+# Loading mtiUvm.questa_uvm_pkg(fast)
+# Loading work.tb_top(fast)
+# Loading work.apb_if_sv_unit(fast)
+# Loading work.apb_if(fast__2)
+# Loading work.md_if_sv_unit(fast)
+# Loading work.md_if(fast__2)
+# Loading work.md_if(fast__3)
+# Loading work.cfs_aligner(fast)
+# Loading work.cfs_aligner_core(fast)
+# Loading work.cfs_rx_ctrl(fast)
+# Loading work.cfs_synch(fast)
+# Loading work.cfs_synch_fifo(fast)
+# Loading work.cfs_tx_ctrl(fast)
+# Loading work.cfs_ctrl(fast)
+# Loading work.cfs_regs(fast)
+# Loading work.cfs_edge_detect(fast)
+# ** Error (suppressible): (vsim-3839) Variable '/tb_top/rx_inf/md_ready', driven via a port connection, is multiply driven. See tb_top.sv(37).
+#    Time: 0 ns  Iteration: 0  Instance: /tb_top/rx_inf File: env/MD/interfaces/md_if.sv Line: 36
+# ** Error (suppressible): (vsim-3839) Variable '/tb_top/rx_inf/md_err', driven via a port connection, is multiply driven. See tb_top.sv(37).
+#    Time: 0 ns  Iteration: 0  Instance: /tb_top/rx_inf File: env/MD/interfaces/md_if.sv Line: 38
+# Error loading design
+# Error: Error loading design
+#        Pausing macro execution
+# MACRO ./run.do PAUSED at line 27
+# End time: 23:56:38 on Dec 18,2026, Elapsed time: 0:05:36
+# Errors: 2, Warnings: 0

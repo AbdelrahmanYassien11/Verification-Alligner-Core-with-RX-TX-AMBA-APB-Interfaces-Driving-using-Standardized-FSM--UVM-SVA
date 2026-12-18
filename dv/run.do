@@ -1,4 +1,4 @@
-if [file exists "work"] {vdel -all}
+#if [file exists "work"] {vdel -all}
 vlib work
 
 # Use unique transcript file per run (with full path)
@@ -6,10 +6,10 @@ transcript file "test_transcript.log"
 
 vlog -f rtl.f +cover -covercells
 vlog -f tb.f +cover -covercells
-vopt apb_tb_top -o top_optimized +acc +cover=bcefsx
+vopt tb_top -o top_optimized +acc +cover=bcefsx
 #+ahb_lite(rtl)
 
-set test_names {one_random_test}
+set test_names {write_read_test}
 
 foreach test_name $test_names {
 	vsim top_optimized -cover -voptargs=+acc -solvefaildebug=2 -debugDB +UVM_TESTNAME=$test_name

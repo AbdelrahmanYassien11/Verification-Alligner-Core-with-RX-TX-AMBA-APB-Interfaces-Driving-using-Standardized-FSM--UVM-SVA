@@ -10,15 +10,15 @@
  * Copyright (c) [2025] Abdelrahman Yassien. All Rights Reserved.
  * This file is part of the verification of AMBA APB Project.
   ******************************************************************/
-`ifndef AY_rx_DRV
-`define AY_rx_DRV
+`ifndef AY_TX_DRV
+`define AY_TX_DRV
 
-    class rx_driver extends uvm_driver#(rx_sequence_item_drv, rx_sequence_item_mon) implements reset_handler;
-    `uvm_component_utils(rx_driver)
+    class tx_driver extends uvm_driver#(tx_sequence_item_drv, tx_sequence_item_mon) implements reset_handler;
+    `uvm_component_utils(tx_driver)
 
-    local rx_vif vif;
+    local tx_vif vif;
     local uvm_event drive_done;
-    rx_agent_config rx_agt_cfg;
+    tx_agent_config tx_agt_cfg;
     protected process process_drive_multiple_transaction;
     //------------------------------------------
     // Constructor for the driverironment component
@@ -52,8 +52,8 @@
     //---------------------------------------
         task run_phase(uvm_phase phase);
             super.run_phase(phase);
-            // if(!uvm_config_db#(virtual rx_if)::get(this, "", "vif", vif)) begin
-            //     `uvm_fatal(get_type_name(), $sformatf("Could not get from the database the rx virtual interface using name"))
+            // if(!uvm_config_db#(virtual tx_if)::get(this, "", "vif", vif)) begin
+            //     `uvm_fatal(get_type_name(), $sformatf("Could not get from the database the tx virtual interface using name"))
             // end
 
             // forever begin
@@ -69,7 +69,7 @@
     
     //Task for waiting the reset to be finished
         protected virtual task wait_reset_end();
-            rx_agt_cfg.wait_reset_end();
+            tx_agt_cfg.wait_reset_end();
         endtask
 
         protected virtual task drive_multiple_transaction;
@@ -95,7 +95,7 @@
         endtask : drive_multiple_transaction
 
         virtual function void handle_reset(uvm_phase phase);
-            // rx_vif vif = rx_agt_cfg.get_vif();
+            // tx_vif vif = tx_agt_cfg.get_vif();
             // if(process_drive_multiple_transaction != null) begin
             //     process_drive_multiple_transaction.kill();
             //     process_drive_multiple_transaction = null;
@@ -108,8 +108,8 @@
             // vif.driver_cb.pwdata    <= 0;
         endfunction : handle_reset
 
-        task drive_transaction(rx_sequence_item_drv req);
-            // rx_sequence_item_mon rsp = rx_sequence_item_mon::type_id::create("rsp");
+        task drive_transaction(tx_sequence_item_drv req);
+            // tx_sequence_item_mon rsp = tx_sequence_item_mon::type_id::create("rsp");
             // @(vif.driver_cb);
             // state_ctrl(req);
             // case (state)
@@ -157,7 +157,7 @@
         endtask : drive_transaction
 
 
-        task state_ctrl(input rx_sequence_item_drv req);
+        task state_ctrl(input tx_sequence_item_drv req);
         //     case (state)
         //         IDLE: begin 
         //             state = SETUP;
@@ -183,6 +183,6 @@
         //     endcase
         endtask : state_ctrl
 
-    endclass : rx_driver
+    endclass : tx_driver
 
 `endif
