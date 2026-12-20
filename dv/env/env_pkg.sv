@@ -21,7 +21,8 @@
         import md_agt_pkg::*;
 
         `include "env_config.sv"
-        `include "apb_base_sequence.sv"
+        `include "base_sequencer.sv"
+        `include "base_sequence.sv"
         `include "one_random_sequence.sv"
         `include "write_read_sequence.sv"
 

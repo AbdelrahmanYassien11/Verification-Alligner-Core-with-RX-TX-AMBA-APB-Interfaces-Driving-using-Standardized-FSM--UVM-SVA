@@ -14,7 +14,7 @@
 `ifndef AY_APB_WR_SEQ
 `define AY_APB_WR_SEQ
 
-    class write_read_sequence extends apb_base_sequence;
+    class write_read_sequence extends base_sequence;
 
         // Class Registeration
         `uvm_object_utils(write_read_sequence)

@@ -10,19 +10,19 @@
  * Copyright (c) [2025] Abdelrahman Yassien. All Rights Reserved.
  * This file is part of the verification of AMBA APB Project.
   ******************************************************************/
-`ifndef AY_APB_ENV
-`define AY_APB_ENV
+`ifndef AY_ENV
+`define AY_ENV
 
-    class apb_env extends uvm_env;
-    `uvm_component_utils(apb_env)
+    class env extends uvm_env;
+    `uvm_component_utils(env)
 
     // Environment Configuration File Instance
     env_config env_cfg;
 
     // Enviornment Components
-    apb_agent agt;
-    //Subscriber
-    //Scoreboard
+    apb_agent   apb_agt;
+    tx_agent    tx_agt;
+    rx_agent    rx_agt;  
 
     // Environment Analysis Ports
     // From Agent to Env
@@ -62,6 +62,6 @@
             super.connect_phase(phase);
         endfunction : connect_phase
 
-    endclass : apb_env
+    endclass : env
 
 `endif

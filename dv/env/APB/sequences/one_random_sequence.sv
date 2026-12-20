@@ -14,7 +14,7 @@
 `ifndef AY_APB_ONE_RAND_SEQ
 `define AY_APB_ONE_RAND_SEQ
 
-    class one_random_sequence extends apb_base_sequence;
+    class one_random_sequence extends base_sequence;
 
         // Class Registeration
         `uvm_object_utils(one_random_sequence)

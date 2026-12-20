@@ -1,13 +1,13 @@
-class apb_base_test extends uvm_test;
+class base_test extends uvm_test;
   
   // Environment instance
-  apb_env env;
+  env env;
 
   // Register with factory
-  `uvm_component_utils(apb_base_test)
+  `uvm_component_utils(base_test)
 
-  apb_sequencer seqr;
-  apb_base_sequence base_seq;
+  base_sequencer seqr;
+  base_sequence base_seq;
   
   //---------------------------------------
   // Constructor
@@ -23,12 +23,12 @@ class apb_base_test extends uvm_test;
     super.build_phase(phase);
 
     // Create environment
-    env = apb_env::type_id::create("env", this);
+    env = env::type_id::create("env", this);
 
     // Set verbosity level
     uvm_top.set_report_verbosity_level(UVM_MEDIUM);
 
-    base_seq = apb_base_sequence::type_id::create("base_seq");
+    base_seq = base_sequence::type_id::create("base_seq");
 
     uvm_config_db#(string)::set(this,"*","test_name",get_type_name());
 
@@ -47,7 +47,7 @@ class apb_base_test extends uvm_test;
   function void end_of_elaboration_phase(uvm_phase phase);
     super.end_of_elaboration_phase(phase);
     // Obtain the sequencer from the active agent in the environment
-    seqr = env.agt.seqr;
+    seqr = env.apb_agt.seqr;
     // Set the sequencer in the base sequence
     base_seq.seqr = seqr;
     // Print the topology
@@ -93,4 +93,4 @@ class apb_base_test extends uvm_test;
       `uvm_info(get_type_name(), "TEST FAILED", UVM_LOW)
   endfunction : report_phase
   
-endclass : apb_base_test
+endclass : base_test

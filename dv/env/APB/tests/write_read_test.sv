@@ -15,7 +15,7 @@ class write_read_test extends apb_base_test;
     //---------------------------------------
         function void build_phase(uvm_phase phase);
             // Override the type of sequence used by the base_sequence class
-            apb_base_sequence::type_id::set_type_override(write_read_sequence::type_id::get());
+            base_sequence::type_id::set_type_override(write_read_sequence::type_id::get());
             // Call the build_phase method of the base class
             super.build_phase(phase);
             // Display a message indicating the build phase of the test

@@ -11,15 +11,15 @@
  * This file is part of the verification of AMBA APB Project.
   ******************************************************************/
 
-`ifndef AY_APB_BASE_SEQ
-`define AY_APB_BASE_SEQ
+`ifndef AY_BASE_SEQ
+`define AY_BASE_SEQ
 
-    class apb_base_sequence extends uvm_sequence;
+    class base_sequence extends uvm_sequence;
 
-        apb_sequencer seqr;
+        base_sequencer seqr;
 
         // Class Registeration
-        `uvm_object_utils(apb_base_sequence)
+        `uvm_object_utils(base_sequence)
 
         //------------------------------------------
         // Constructor for the Environment Object
@@ -36,6 +36,6 @@
                 super.body();
             endtask : body
 
-    endclass : apb_base_sequence
+    endclass : base_sequence
 
 `endif

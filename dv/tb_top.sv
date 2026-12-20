@@ -30,8 +30,11 @@
     always #5ns clk = ~clk;
 
     apb_if apb_inf(.clk(clk));
-    rx_md_if  rx_inf(.clk(clk));
-    tx_md_if  tx_inf(.clk(clk));
+    // md_if #(.IS_TX(0), .DATA_WIDTH(32)) rx_inf(.clk(clk));
+    // md_if #(.IS_TX(1), .DATA_WIDTH(32)) tx_inf(.clk(clk));
+
+    md_if rx_inf(.clk(clk));
+    md_if tx_inf(.clk(clk));
 
     // Instantiate the DUT
     cfs_aligner dut(
@@ -47,19 +50,19 @@
         .prdata         (apb_inf.prdata),
         .pslverr        (apb_inf.pslverr),
 
-        .md_rx_valid    (rx_inf.md_valid),
-        .md_rx_data     (rx_inf.md_data),
-        .md_rx_offset   (rx_inf.md_offset),    
-        .md_rx_size     (rx_inf.md_size),
-        .md_rx_ready    (rx_inf.md_ready),    
-        .md_rx_err      (rx_inf.md_err),
+        .md_rx_valid    (rx_inf.rx.md_valid),
+        .md_rx_data     (rx_inf.rx.md_data),
+        .md_rx_offset   (rx_inf.rx.md_offset),    
+        .md_rx_size     (rx_inf.rx.md_size),
+        .md_rx_ready    (rx_inf.rx.md_ready),    
+        .md_rx_err      (rx_inf.rx.md_err),
 
-        .md_tx_valid    (tx_inf.md_valid),  
-        .md_tx_data     (tx_inf.md_data),
-        .md_tx_offset   (tx_inf.md_offset),    
-        .md_tx_size     (tx_inf.md_size),
-        .md_tx_ready    (tx_inf.md_ready),    
-        .md_tx_err      (tx_inf.md_err)
+        .md_tx_valid    (tx_inf.tx.md_valid),  
+        .md_tx_data     (tx_inf.tx.md_data),
+        .md_tx_offset   (tx_inf.tx.md_offset),    
+        .md_tx_size     (tx_inf.tx.md_size),
+        .md_tx_ready    (tx_inf.tx.md_ready),    
+        .md_tx_err      (tx_inf.tx.md_err)
     );
 
     initial begin
@@ -72,7 +75,7 @@
         apb_inf.preset_n = 0;
         #40ns;
         apb_inf.preset_n = 1;
-                #120ns;
+        #120ns;
         apb_inf.preset_n = 0;
         #40ns;
         apb_inf.preset_n = 1;
@@ -81,7 +84,7 @@
     initial begin
         $dumpfile("dump.vcd");
         $dumpvars;
-        uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top.env.agt", "vif", apb_inf);
+        uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top.env.apb_agt", "vif", apb_inf);
         // uvm_config_db#(virtual md_if)::set(null, "uvm_test_top.env.rx_agt", "vif", rx_inf);
         // uvm_config_db#(virtual md_if)::set(null, "uvm_test_top.env.tx_agt", "vif", tx_inf);
 
