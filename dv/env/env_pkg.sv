@@ -1,5 +1,5 @@
 /******************************************************************
- * File:   apb_env_pkg.sv
+ * File:   env_pkg.sv
  * Author: Abdelrahman Yassien
  * Email:  Abdelrahman.Yassien11@gmail.com
  * Date:   01/10/2025
@@ -17,12 +17,11 @@
     package env_pkg;
 
         import uvm_pkg::*;
+        import base_classes_pkg::*;
         import apb_agt_pkg::*;
         import md_agt_pkg::*;
 
         `include "env_config.sv"
-        `include "base_sequencer.sv"
-        `include "base_sequence.sv"
         `include "one_random_sequence.sv"
         `include "write_read_sequence.sv"
 

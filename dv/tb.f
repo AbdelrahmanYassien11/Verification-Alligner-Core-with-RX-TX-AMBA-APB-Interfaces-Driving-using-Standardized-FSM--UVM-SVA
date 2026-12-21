@@ -33,6 +33,7 @@
 
 env/APB/interfaces/apb_if.sv
 env/MD/interfaces/md_if.sv
+env/base_classes/base_classes_pkg.sv
 env/APB/apb_agt_pkg.sv
 env/MD/md_agt_pkg.sv
 

@@ -18,6 +18,7 @@
     package test_pkg;
 
         import uvm_pkg::*;
+        import base_classes_pkg::*;
         import apb_agt_pkg::*;
         import env_pkg::*;
 

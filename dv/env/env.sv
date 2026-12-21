@@ -47,7 +47,7 @@
             env_cfg = env_config::type_id::create("env_cfg");
 
             //Creating environment components
-            agt = apb_agent::type_id::create("agt", this);
+            apb_agt = apb_agent::type_id::create("apb_agt", this);
 
             //Creating environment TLM Connections
             agt2env_ = new("agt2env_", this);

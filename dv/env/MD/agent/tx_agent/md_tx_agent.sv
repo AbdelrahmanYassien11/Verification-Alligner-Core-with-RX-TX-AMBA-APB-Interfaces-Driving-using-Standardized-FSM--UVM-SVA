@@ -23,7 +23,7 @@
 
     // tx_agent_config tx_agt_cfg;
 
-    uvm_analysis_port#(base_sequence_item_mon) mon2agt;
+    uvm_analysis_port#(base_sequence_item) mon2agt;
     // uvm_analysis_port
 
     //------------------------------------------
@@ -37,7 +37,7 @@
     // Build phase for component creation, initialization & Setters
     //-------------------------------------------------------------
         function void build_phase(uvm_phase phase);
-            tx_vif vif;
+            md_vif vif;
             super.build_phase(phase);
 
              //Creating Agent Config File Instance
@@ -77,8 +77,7 @@
     // Connect Phase to connect the agtiornment TLM Components
     //---------------------------------------------------------
         function void connect_phase(uvm_phase phase);
-            tx_vif vif;
-            
+            // md_vif vif;            
             super.connect_phase(phase);
 
             // mon.tx_agt_cfg = tx_agt_cfg;

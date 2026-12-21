@@ -17,10 +17,10 @@
     package apb_agt_pkg;
 
         import uvm_pkg::*;
-        
+        import base_classes_pkg::*;
+
         `include "apb_defines.svh"
         `include "apb_types.sv"
-        `include "rst_handler.sv"
         `include "apb_base_sequence_item.sv"
         `include "apb_sequence_item_drv.sv"
         `include "apb_sequence_item_mon.sv"

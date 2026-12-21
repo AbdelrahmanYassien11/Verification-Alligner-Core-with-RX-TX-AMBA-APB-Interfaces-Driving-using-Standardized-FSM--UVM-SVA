@@ -17,15 +17,17 @@
     package md_agt_pkg;
 
         import uvm_pkg::*;
+        import base_classes_pkg::*;
         
         `include "md_defines.svh"
         `include "md_types.sv"
-        `include "rst_handler.sv"
         `include "md_base_sequence_item.sv"
         `include "md_agent_config.sv"
 
 
         `include "md_agent.sv"
+        `include "md_rx_agent.sv"
+        `include "md_tx_agent.sv"
 
     endpackage : md_agt_pkg
 

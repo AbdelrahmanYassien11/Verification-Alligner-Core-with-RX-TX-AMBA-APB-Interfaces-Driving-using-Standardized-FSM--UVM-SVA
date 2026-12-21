@@ -1,19 +1,19 @@
 /******************************************************************
- * File:   apb_sequencer.sv
+ * File:   base_sequencer.sv
  * Author: Abdelrahman Yassien
  * Email:  Abdelrahman.Yassien11@gmail.com
  * Date:   01/10/2025
- * Description: This file is the apb sequencer, where the apb
- *              sequencer's logic is implemented as well as needed 
- *              TLM connections.
+ * Description: This file is the base sequencer, where the base
+ *              sequencer's logic is implemented as well 
+ *
  * 
  * Copyright (c) [2025] Abdelrahman Yassien. All Rights Reserved.
  * This file is part of the verification of AMBA APB Project.
   ******************************************************************/
-`ifndef AY_SEQR
-`define AY_SEQR
+`ifndef AY_BASE_SEQR
+`define AY_BASE_SEQR
 
-    class base_sequencer extends uvm_sequencer#(apb_base_sequence_item, apb_base_sequence_item) implements reset_handler;
+    class base_sequencer extends uvm_sequencer#(base_sequence_item, base_sequence_item) implements reset_handler;
     `uvm_component_utils(base_sequencer)
 
     //------------------------------------------

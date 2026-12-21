@@ -1,4 +1,4 @@
-class write_read_test extends apb_base_test;
+class write_read_test extends base_test;
 
   // Register with factory
   `uvm_component_utils(write_read_test)

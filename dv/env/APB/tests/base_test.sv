@@ -1,7 +1,7 @@
 class base_test extends uvm_test;
   
   // Environment instance
-  env env;
+  env env_h;
 
   // Register with factory
   `uvm_component_utils(base_test)
@@ -23,7 +23,7 @@ class base_test extends uvm_test;
     super.build_phase(phase);
 
     // Create environment
-    env = env::type_id::create("env", this);
+    env_h = env::type_id::create("env_h", this);
 
     // Set verbosity level
     uvm_top.set_report_verbosity_level(UVM_MEDIUM);
@@ -47,7 +47,7 @@ class base_test extends uvm_test;
   function void end_of_elaboration_phase(uvm_phase phase);
     super.end_of_elaboration_phase(phase);
     // Obtain the sequencer from the active agent in the environment
-    seqr = env.apb_agt.seqr;
+    seqr = env_h.apb_agt.seqr;
     // Set the sequencer in the base sequence
     base_seq.seqr = seqr;
     // Print the topology

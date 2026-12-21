@@ -13,7 +13,7 @@
 
 `ifndef AY_APB_SEQ_ITEM_BASE
 `define AY_APB_SEQ_ITEM_BASE
-    class apb_base_sequence_item extends uvm_sequence_item;
+    class apb_base_sequence_item extends base_sequence_item;
 
 
         rand apb_addr        addr;

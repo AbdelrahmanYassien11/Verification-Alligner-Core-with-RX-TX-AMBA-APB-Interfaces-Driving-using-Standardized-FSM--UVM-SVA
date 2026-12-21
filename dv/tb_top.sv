@@ -84,7 +84,7 @@
     initial begin
         $dumpfile("dump.vcd");
         $dumpvars;
-        uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top.env.apb_agt", "vif", apb_inf);
+        uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top.env_h.apb_agt", "vif", apb_inf);
         // uvm_config_db#(virtual md_if)::set(null, "uvm_test_top.env.rx_agt", "vif", rx_inf);
         // uvm_config_db#(virtual md_if)::set(null, "uvm_test_top.env.tx_agt", "vif", tx_inf);
 
